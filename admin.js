@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s), api=async(url,options={})=>{const r=await fetch(url,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.error||"Request failed");return data;};
+const API_BASE_URL="https://acre-feet-raipur-api.onrender.com";\nconst $=s=>document.querySelector(s), api=async(url,options={})=>{const r=await fetch(API_BASE_URL+url,{credentials:"include",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.error||"Request failed");return data;};
 const login=$("#login"),dashboard=$("#dashboard"),form=$("#propertyForm");
 function showAdmin(){login.hidden=true;dashboard.hidden=false;loadProperties();}
 async function check(){try{await api("/api/admin/me");showAdmin();}catch{}}
