@@ -183,3 +183,8 @@ body{background:#f7f6f1!important;color:#14271f!important}
 .mobile-dock a.active{color:#f0d28e!important}
 .mobile-dock a.active b{background:#d8ad55!important;color:#062b20!important}
 @media(max-width:800px){.header nav{background:#f8f6ef!important}.mobile-dock{background:#062b20!important}}
+
+.brand-icon{width:54px!important;height:54px!important;display:grid!important;place-items:center!important;overflow:hidden!important;border-radius:50%!important;background:#062b20!important;border:1px solid #d8ad55!important;box-shadow:0 2px 8px #062b2020!important;padding:2px!important}
+.brand-icon svg{display:block!important;width:100%!important;height:100%!important}
+.footer-brand .brand-icon{width:54px!important;height:54px!important}
+@media(max-width:520px){.brand-icon{width:45px!important;height:45px!important}.footer-brand .brand-icon{width:45px!important;height:45px!important}}
