@@ -13,8 +13,9 @@ document.getElementById("searchForm")?.addEventListener("submit",event=>{
  document.getElementById("searchFeedback").textContent=matches?"Showing "+matches+" sample match(es). Submit your requirement and our team can help check availability.":"No sample match for these filters. Submit your requirement and we can understand the brief.";
 });
 document.querySelectorAll(".inquire-btn").forEach(button=>button.addEventListener("click",()=>{
- document.querySelector("#buyerForm [name=requirement]").value=button.dataset.property.toLowerCase().includes("industrial")?"Industrial land":button.dataset.property.toLowerCase().includes("large")?"1 acre+ land":"Resale plot";
- document.querySelector("#buyerForm [name=location]").value=button.dataset.property.toLowerCase().includes("sejbahar")?"Sejbahar":button.dataset.property.toLowerCase().includes("siltara")?"Siltara":"Old Dhamtari Road";
+ const property=button.dataset.property.toLowerCase();
+ const requirement=document.querySelector("#buyerForm [name=requirement]");
+ requirement.value=property.includes("industrial")?"Industrial / commercial land":property.includes("large")?"1 acre+ large land":property.includes("house")?"Resale house / villa":property.includes("flat")?"Resale flat":"Resale plot";
  document.getElementById("buyerFormSection")?.scrollIntoView({behavior:"smooth"});
 }));
 async function submitLead(form,statusEl,buildPayload){
