@@ -50,8 +50,17 @@ document.getElementById("buyerForm")?.addEventListener("submit",event=>{
 });
 document.getElementById("sellerForm")?.addEventListener("submit",event=>{
   event.preventDefault();
-  submitLead(event.currentTarget,document.getElementById("sellerStatus"),data=>({
-    name:data.get("name"),phone:data.get("phone"),
-    requirement:["LANDOWNER SUBMISSION","Location: "+data.get("location"),"Land type: "+data.get("landType"),"Size: "+(data.get("area")||"Not specified"),"Expected rate: "+(data.get("rate")||"Not specified"),"Map: "+(data.get("mapLink")||"Not provided"),"Photo/video links: "+(data.get("mediaLinks")||"Not provided"),"Notes: "+(data.get("notes")||"None")].join(" | ")
-  }));
+  const form=event.currentTarget,status=document.getElementById("sellerStatus"),data=new FormData(form);
+  if(!API_BASE_URL){status.textContent="Secure submission storage is not connected yet. Your details have NOT been saved.";return;}
+  const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent="Submitting…";
+  try{
+    const response=await fetch(API_BASE_URL.replace(/\\/$/,"")+"/api/owner-submissions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      name:data.get("name"),phone:data.get("phone"),location:data.get("location"),property_category:data.get("landType"),
+      area_size:data.get("area"),expected_rate:data.get("rate"),map_link:data.get("mapLink"),media_links:data.get("mediaLinks"),property_details:data.get("notes")
+    })});
+    const result=await response.json();if(!response.ok)throw new Error(result.error||"Submission failed");
+    status.textContent="Thank you. Your property details have been submitted for review.";form.reset();
+  }catch(error){status.textContent=error.message||"Could not submit right now.";}
+  finally{button.disabled=false;button.innerHTML='Submit property for review <span>↗</span>';}
+
 });
