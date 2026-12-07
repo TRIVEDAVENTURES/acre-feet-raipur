@@ -12,7 +12,8 @@
 <body>
 <header class="site-header">
  <a class="brand" href="#home" aria-label="ACRE & FEET Raipur home"><svg class="brand-mark" viewBox="0 0 180 90" aria-hidden="true"><path d="M8 73 Q42 57 70 63 M110 63 Q140 56 172 73 M73 63V31L84 27V63 M91 63V7L104 4V63 M113 63V27L125 31V63" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-copy"><b>ACRE <i>&</i> FEET</b><small>RAIPUR · LAND & REALTY</small></span></a>
- <nav class="main-nav" aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="#resale">Resale Property</a><a href="#large-land">Large Land</a><a href="#listings">Browse Categories</a><a href="#sell">List Your Property</a><a href="#contact">Contact</a></nav>
+ <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+ <nav class="main-nav" id="primaryNav" aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="#resale">Resale Property</a><a href="#large-land">Large Land</a><a href="#listings">Browse Categories</a><a href="#sell">List Your Property</a><a href="#contact">Contact</a></nav>
  <a class="header-call" href="tel:+918319341274">☎ &nbsp; +91 83193 41274</a>
 </header>
 <main id="home">
@@ -33,7 +34,7 @@
   <label>Location<select id="location" name="location"><option value="">All Raipur</option><option value="Raipur">Raipur & nearby</option></select></label>
   <label>Property Type<select id="type" name="type"><option value="">All Categories</option><option value="Resale plot">Resale Plot</option><option value="Resale house">Resale House / Villa</option><option value="Resale flat">Resale Flat</option><option value="Large land">Large Land</option><option value="Industrial land">Industrial / Commercial Land</option></select></label>
   <label>Land / Property Size<select id="size" name="size"><option value="">Any Size</option><option value="Residential">Residential</option><option value="Acre">1 Acre & Above</option><option value="Large parcel">Large Parcel</option></select></label>
-  <button class="search-button" type="submit">Search Deals <b>⌕</b></button>
+  <div class="search-actions"><button class="search-button" type="submit">Search Deals <b>⌕</b></button><button class="reset-search" id="resetSearch" type="button">Reset</button></div>
   <p id="searchFeedback" class="search-feedback" aria-live="polite"></p>
  </form>
 </section>
@@ -46,6 +47,7 @@
 </section>
 <section class="category-section" id="listings">
  <div class="section-top"><div><span class="eyebrow dark">BROWSE PROPERTY CATEGORIES</span><h2>Find what you need</h2></div><p>Clear categories make it easier to shortlist the right deal.</p></div>
+ <div class="category-toolbar"><span id="categoryCount">5 property categories</span><span>Choose a category to send a direct enquiry</span></div>
  <div class="category-grid">
   <article class="listing-card" data-location="Raipur" data-type="Resale plot" data-size="Residential"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Open residential land and plots"><div class="category-card-body"><span>RESALE</span><h3>Plots</h3><p>Individual plots and resale township plots</p><button class="inquire-btn" data-property="Resale plot">Enquire about plots <b>→</b></button></div></article>
   <article class="listing-card" data-location="Raipur" data-type="Resale house" data-size="Residential"><img src="https://images.unsplash.com/photo-1600597292815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85" alt="Modern independent house"><div class="category-card-body"><span>RESALE</span><h3>Houses &amp; Villas</h3><p>Independent homes, villas and duplexes</p><button class="inquire-btn" data-property="Resale house">Enquire about houses <b>→</b></button></div></article>
@@ -56,6 +58,7 @@
  </div>
  <p class="disclaimer">Property categories shown for browsing. Specific property availability, price, ownership and documents are confirmed individually before any transaction.</p>
 </section>
+<section class="process-section"><div class="section-top"><div><span class="eyebrow dark">SIMPLE &amp; TRANSPARENT</span><h2>How it works</h2></div><p>A clear path from requirement to property discussion.</p></div><div class="process-grid"><article><b>01</b><h3>Share your requirement</h3><p>Choose resale property or large land and tell us your preferred location, size and budget.</p></article><article><b>02</b><h3>Discuss suitable options</h3><p>Our team connects with you to understand the brief and discuss relevant opportunities.</p></article><article><b>03</b><h3>Verify before you proceed</h3><p>Review property details, ownership papers, site conditions and terms independently before a deal.</p></article></div></section>
 <section class="why-section" id="about">
  <div><span class="eyebrow">ACRE &amp; FEET · RAIPUR</span><h2>Property search,<br><em>made straightforward.</em></h2><p>Whether you are buying a resale home, selling a plot or exploring a large land parcel, share the key details and connect with our local team.</p></div>
  <div class="why-points"><div><b>01</b><span><strong>Focused categories</strong><small>Resale and large land opportunities in one place</small></span></div><div><b>02</b><span><strong>Useful property details</strong><small>Location, area, asking price and site visit information</small></span></div><div><b>03</b><span><strong>Direct enquiry</strong><small>Call or WhatsApp to discuss a property</small></span></div></div>
