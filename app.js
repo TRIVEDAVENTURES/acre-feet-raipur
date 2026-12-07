@@ -52,6 +52,6 @@ document.getElementById("sellerForm")?.addEventListener("submit",event=>{
   event.preventDefault();
   submitLead(event.currentTarget,document.getElementById("sellerStatus"),data=>({
     name:data.get("name"),phone:data.get("phone"),
-    requirement:["LANDOWNER SUBMISSION","Location: "+data.get("location"),"Land type: "+data.get("landType"),"Size: "+(data.get("area")||"Not specified"),"Notes: "+(data.get("notes")||"None")].join(" | ")
+    requirement:["LANDOWNER SUBMISSION","Location: "+data.get("location"),"Land type: "+data.get("landType"),"Size: "+(data.get("area")||"Not specified"),"Expected rate: "+(data.get("rate")||"Not specified"),"Map: "+(data.get("mapLink")||"Not provided"),"Photo/video links: "+(data.get("mediaLinks")||"Not provided"),"Notes: "+(data.get("notes")||"None")].join(" | ")
   }));
 });
