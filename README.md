@@ -4,6 +4,8 @@ Mobile-first land discovery website for Raipur, Chhattisgarh.
 
 ## Frontend
 - Responsive branded landing page
+- Conversion-led hero and buyer requirement form (name, mobile, location, property type, budget, timeline)
+- Landowner submission form
 - Location, property-type and land-size filters against illustrative sample cards
 - Large land desk (1 acre+)
 - WhatsApp enquiry handoff (number intentionally left blank for later configuration)
@@ -29,7 +31,7 @@ The backend is designed as a separate Node web service, leaving the current stat
 ## Data and listing integrity
 - Existing sample listing cards are illustrative, not verified live inventory.
 - Property images are currently entered as image URLs; no image upload/storage service is connected.
-- The enquiry API is available in the backend foundation, but the current public form still hands off to WhatsApp and does not save to the database.
+- The buyer and seller forms are wired for the API contract, but API_BASE_URL in app.js is intentionally blank until the backend is deployed. Until it is configured, forms explicitly warn that submissions are not saved.
 - No title/ownership verification is implied.
 
 ## WhatsApp
