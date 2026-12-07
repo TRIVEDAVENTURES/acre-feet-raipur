@@ -110,3 +110,76 @@ body{background:#f7f8f2!important;color:#18251f!important;font-family:'Manrope',
  .float-wa{bottom:78px!important;right:12px!important}
  .footer{padding-bottom:95px!important}
 }
+
+
+/* ACRE & FEET — signature identity: forest green, champagne gold */
+:root{--forest:#062b20;--deep:#031b14;--gold:#d8ad55;--cream:#f4f1e7;--ink:#14271f;--muted:#778078;--line:#e5dfd0}
+body{background:#f7f6f1!important;color:#14271f!important}
+.topline{background:#031b14!important;color:#e8e0ce!important}
+.topline-in>span:first-child{color:#e2bd72!important}
+.topline a{color:#e2bd72!important}
+.header{background:#f8f6ef!important;border-bottom:1px solid #d8c59e!important;box-shadow:0 3px 18px #061e1510!important}
+.brand-icon{background:#062b20!important;color:#f0d28e!important;border:1px solid #d8ad55!important;border-radius:50%!important;box-shadow:inset 0 0 0 3px #062b20,inset 0 0 0 4px #d8ad55!important}
+.brand-icon span{color:#fff0c9!important}
+.brand b{color:#062b20!important;font-family:'Playfair Display',Georgia,serif!important;font-size:23px!important;letter-spacing:.035em!important}
+.brand em{color:#bd9149!important}
+.brand small{color:#68756c!important;letter-spacing:.2em!important}
+.header nav a{color:#18372a!important}
+.header nav a:hover{color:#a77b37!important}
+.head-call{border:1px solid #cdb783!important;color:#062b20!important;background:#fffdf8!important}
+.head-post{background:#062b20!important;color:#f0d28e!important;border:1px solid #c69b50!important}
+.head-post b{color:#f0d28e!important}
+.hero{background:#062b20!important;color:#fff!important}
+.hero-photo{opacity:.3!important;filter:saturate(.75)!important}
+.hero-shade{background:linear-gradient(90deg,rgba(2,25,17,.97),rgba(3,35,24,.86) 55%,rgba(3,35,24,.56))!important}
+.hero .eyebrow{color:#e6c989!important}
+.hero .eyebrow i{background:#d8ad55!important}
+.hero h1{color:#fff!important;font-family:'Playfair Display',Georgia,serif!important;font-weight:600!important;letter-spacing:-.045em!important}
+.hero h1 em{color:#e2bd72!important;text-shadow:none!important}
+.hero-copy>p{color:#e1e8df!important}
+.hero-bullets{color:#f1e8d5!important}
+.searchbox{border:1px solid #d7bd82!important;border-top:5px solid #c99b4d!important;border-radius:5px!important;box-shadow:0 22px 60px #0005!important}
+.search-head h2{font-family:'Playfair Display',Georgia,serif!important;color:#062b20!important}
+.search-mark{background:#062b20!important;color:#e9c879!important;border:1px solid #d8ad55!important;border-radius:50%!important}
+.tabs{background:#f4f1e8!important;border:0!important;border-radius:3px!important}
+.tab{color:#66766b!important;border-radius:2px!important}
+.tab.active{background:#062b20!important;color:#f1d28c!important;box-shadow:none!important}
+.searchbox select,.form-card input,.form-card select,.form-card textarea{border-color:#dcd5c5!important;border-radius:3px!important;background:#fdfcf8!important}
+.search-submit,.form-submit{background:#062b20!important;color:#f4dfad!important;border:1px solid #c69b50!important;border-radius:3px!important}
+.search-submit span,.form-submit b{color:#e2bd72!important}
+.hero-bottom{background:#031b14!important;border-top:1px solid #8d713e!important}
+.hero-bottom-in{color:#e8d5a7!important}
+.trust-strip{background:#f1eee4!important;border-color:#dfd5bf!important}
+.trust-grid>div>b{background:#062b20!important;color:#e5c37d!important;border:1px solid #c69b50!important;border-radius:50%!important}
+.section-heading h2,.location-layout h2,.steps h2,.enquiry h2{font-family:'Playfair Display',Georgia,serif!important;font-weight:600!important;letter-spacing:-.035em!important;color:#062b20!important}
+.section-heading h2 em,.location-layout h2 em,.steps h2 em,.enquiry h2 em{color:#b48743!important}
+.eyebrow.dark{color:#9a7136!important}
+.category-card{border:1px solid #d4bd8c!important;border-radius:3px!important;box-shadow:0 7px 20px #10271a16!important}
+.category-card:hover{box-shadow:0 12px 26px #10271a25!important}
+.cat-info b{font-family:'Playfair Display',Georgia,serif!important;font-weight:600!important}
+.cat-info i{background:#062b20!important;color:#f0d28e!important;border:1px solid #c69b50!important;border-radius:2px!important}
+.locations,.enquiry{background:#f0eee5!important}
+.location-list button{border-bottom:1px solid #d8cdb5!important}
+.location-list button span{color:#b48743!important}
+.location-list button b{font-family:'Playfair Display',Georgia,serif!important;color:#062b20!important}
+.land-feature{background:#062b20!important}
+.land-img{background:linear-gradient(90deg,rgba(2,25,17,.97),rgba(3,35,24,.78) 58%,rgba(3,35,24,.42)),url('https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1800&q=85') center/cover!important}
+.land-in h2,.brand-cta h2{font-family:'Playfair Display',Georgia,serif!important;font-weight:600!important}
+.land-in h2 em{color:#e2bd72!important}
+.land-stamp{border-color:#d8ad55!important;color:#e7ca8a!important}
+.gold-btn{background:#d8ad55!important;color:#062b20!important;border:1px solid #f1dca8!important;border-radius:2px!important}
+.steps-grid article{border:1px solid #e1d7c2!important;border-radius:3px!important;box-shadow:0 5px 16px #10271a0b!important}
+.steps-grid article>span{color:#b48743!important}
+.steps-grid h3{font-family:'Playfair Display',Georgia,serif!important;color:#062b20!important}
+.form-card{border:1px solid #d8c59e!important;border-radius:4px!important;box-shadow:0 15px 45px #10271a12!important}
+.form-tabs{background:#062b20!important}
+.form-tab{background:#062b20!important;color:#dfd6c1!important}
+.form-tab.active{background:#f7f4eb!important;color:#062b20!important;box-shadow:inset 0 -3px #c69b50!important}
+.footer{background:#031b14!important}
+.float-wa{background:#126b45!important;border:1px solid #d8ad55!important;border-radius:3px!important}
+.mobile-dock{background:#062b20!important;border-top:1px solid #c69b50!important}
+.mobile-dock a{color:#d8dfd4!important}
+.mobile-dock a b{color:#f0d28e!important}
+.mobile-dock a.active{color:#f0d28e!important}
+.mobile-dock a.active b{background:#d8ad55!important;color:#062b20!important}
+@media(max-width:800px){.header nav{background:#f8f6ef!important}.mobile-dock{background:#062b20!important}}
