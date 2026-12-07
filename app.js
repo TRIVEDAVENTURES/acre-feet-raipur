@@ -1,35 +1,39 @@
 /* ACRE & FEET – RAIPUR */
-const WHATSAPP_NUMBER = "918319341274";
-const API_BASE_URL = "https://acre-feet-raipur-api.onrender.com";
-function wa(message){const query=encodeURIComponent(message);return WHATSAPP_NUMBER?"https://wa.me/"+WHATSAPP_NUMBER+"?text="+query:"https://wa.me/?text="+query;}
-const initial="Hello ACRE & FEET – RAIPUR, I would like to discuss a land/property opportunity in Raipur.";
-document.querySelectorAll("#contactWhatsApp,#mobileWhatsapp").forEach(link=>link.href=wa(initial));
-const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav");
-menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
+const WHATSAPP_NUMBER="918319341274";
+const API_BASE_URL="https://acre-feet-raipur-api.onrender.com";
+const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");
+menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close menu":"Open menu");});
 nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false");}));
-document.getElementById("searchForm")?.addEventListener("submit",event=>{
- event.preventDefault();const location=document.getElementById("location").value,type=document.getElementById("type").value,size=document.getElementById("size").value;let matches=0;
- document.querySelectorAll(".listing-card").forEach(card=>{const match=(!location||card.dataset.location===location)&&(!type||card.dataset.type===type)&&(!size||card.dataset.size===size);card.hidden=!match;if(match)matches++;});
- document.getElementById("searchFeedback").textContent=matches?"Showing "+matches+" sample match(es). Submit your requirement and our team can help check availability.":"No sample match for these filters. Submit your requirement and we can understand the brief.";
-});
-document.querySelectorAll(".inquire-btn").forEach(button=>button.addEventListener("click",()=>{
- const property=button.dataset.property.toLowerCase();
- const requirement=document.querySelector("#buyerForm [name=requirement]");
- requirement.value=property.includes("industrial")?"Industrial / commercial land":property.includes("large")?"1 acre+ large land":property.includes("house")?"Resale house / villa":property.includes("flat")?"Resale flat":"Resale plot";
- document.getElementById("buyerFormSection")?.scrollIntoView({behavior:"smooth"});
-}));
-async function submitLead(form,statusEl,buildPayload){
- const payload=buildPayload(new FormData(form)),button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent="Submitting…";
- try{const response=await fetch(API_BASE_URL+"/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to submit enquiry");statusEl.textContent="Thank you. Your enquiry has been received. Our team will contact you.";form.reset();}
- catch(error){statusEl.textContent="Enquiry could not be saved right now. Please try again later.";console.error(error);}
- finally{button.disabled=false;button.innerHTML=form.id==="buyerForm"?'Submit buyer requirement <span>↗</span>':'Prepare property enquiry <span>↗</span>';}
+const searchForm=document.getElementById("searchForm");
+function applyFilters(){
+ const location=document.getElementById("location").value,type=document.getElementById("type").value,size=document.getElementById("size").value;
+ const cards=[...document.querySelectorAll(".listing-card")];let matches=0;
+ cards.forEach(card=>{const ok=(!location||card.dataset.location===location)&&(!type||card.dataset.type===type)&&(!size||card.dataset.size===size);card.hidden=!ok;if(ok)matches++;});
+ document.getElementById("searchFeedback").textContent=matches===cards.length?"Showing all "+matches+" property categories. These are categories, not confirmed live listings.":"Showing "+matches+" matching categories. Availability is confirmed individually by our team.";
+ document.getElementById("categoryCount").textContent=matches+" matching categories";
+ document.getElementById("listings").scrollIntoView({behavior:"smooth",block:"start"});
 }
-document.getElementById("buyerForm")?.addEventListener("submit",event=>{
- event.preventDefault();submitLead(event.currentTarget,document.getElementById("buyerStatus"),data=>({name:data.get("name"),phone:data.get("phone"),requirement:["BUYER","Looking for: "+data.get("requirement"),"Location: "+data.get("location"),"Budget: "+(data.get("budget")||"Not specified"),"Timeline: "+(data.get("timeline")||"Not specified")].join(" | ")}));
+searchForm?.addEventListener("submit",e=>{e.preventDefault();applyFilters();});
+document.getElementById("resetSearch")?.addEventListener("click",()=>{searchForm.reset();document.querySelectorAll(".listing-card").forEach(card=>card.hidden=false);document.getElementById("searchFeedback").textContent="Filters cleared. Browse all property categories.";document.getElementById("categoryCount").textContent="5 property categories";});
+document.querySelectorAll(".inquire-btn").forEach(button=>button.addEventListener("click",()=>{
+ const key=button.dataset.property.toLowerCase(),field=document.querySelector("#buyerForm [name=requirement]");
+ field.value=key.includes("industrial")?"Industrial / commercial land":key.includes("large")?"1 acre+ large land":key.includes("house")?"Resale house / villa":key.includes("flat")?"Resale flat":"Resale plot";
+ document.getElementById("buyerFormSection").scrollIntoView({behavior:"smooth"});
+}));
+function validPhone(v){return /^[6-9]\d{9}$/.test(String(v||"").replace(/\D/g,"").slice(-10));}
+async function postForm(form,url,payload,status,success){
+ const button=form.querySelector('button[type="submit"]'),phone=form.querySelector('[name="phone"]')?.value;
+ if(!validPhone(phone)){status.textContent="कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।";return;}
+ button.disabled=true;button.textContent="Submitting…";
+ try{const res=await fetch(API_BASE_URL+url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await res.json();if(!res.ok)throw new Error(data.error||"Submission failed");status.textContent=success;form.reset();}
+ catch(err){status.textContent="अभी enquiry submit नहीं हो पाई। कृपया थोड़ी देर बाद दोबारा प्रयास करें या WhatsApp करें।";console.error(err);}
+ finally{button.disabled=false;button.textContent=form.id==="buyerForm"?"Submit Buyer Requirement ↗":"Submit Property Details ↗";}
+}
+document.getElementById("buyerForm")?.addEventListener("submit",e=>{
+ e.preventDefault();const f=e.currentTarget,d=new FormData(f);
+ postForm(f,"/api/enquiries",{name:d.get("name"),phone:d.get("phone"),requirement:["BUYER","Looking for: "+d.get("requirement"),"Location: "+(d.get("location")||"Not specified"),"Budget: "+(d.get("budget")||"Not specified"),"Timeline: "+(d.get("timeline")||"Not specified")].join(" | ")},document.getElementById("buyerStatus"),"धन्यवाद! आपकी enquiry मिल गई है। हमारी टीम आपसे संपर्क करेगी।");
 });
-document.getElementById("sellerForm")?.addEventListener("submit",async event=>{
- event.preventDefault();const form=event.currentTarget,status=document.getElementById("sellerStatus"),data=new FormData(form),button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent="Submitting…";
- try{const response=await fetch(API_BASE_URL+"/api/owner-submissions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:data.get("name"),phone:data.get("phone"),location:data.get("location"),property_category:data.get("landType"),area_size:data.get("area"),expected_rate:data.get("rate"),map_link:data.get("mapLink"),media_links:data.get("mediaLinks"),property_details:data.get("notes")})});const result=await response.json();if(!response.ok)throw new Error(result.error||"Submission failed");status.textContent="Thank you. Your property details have been submitted for review.";form.reset();}
- catch(error){status.textContent=error.message||"Could not submit right now.";}
- finally{button.disabled=false;button.innerHTML='Submit property for review <span>↗</span>';}
+document.getElementById("sellerForm")?.addEventListener("submit",e=>{
+ e.preventDefault();const f=e.currentTarget,d=new FormData(f);
+ postForm(f,"/api/owner-submissions",{name:d.get("name"),phone:d.get("phone"),location:d.get("location"),property_category:d.get("landType"),area_size:d.get("area"),expected_rate:d.get("rate"),map_link:d.get("mapLink"),media_links:d.get("mediaLinks"),property_details:d.get("notes")},document.getElementById("sellerStatus"),"धन्यवाद! आपकी property details review के लिए submit हो गई हैं।");
 });
