@@ -1,5 +1,5 @@
 /* ACRE & FEET – RAIPUR */
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "918319341274";
 const API_BASE_URL = "https://acre-feet-raipur-api.onrender.com";
 function wa(message){const query=encodeURIComponent(message);return WHATSAPP_NUMBER?"https://wa.me/"+WHATSAPP_NUMBER+"?text="+query:"https://wa.me/?text="+query;}
 const initial="Hello ACRE & FEET – RAIPUR, I would like to discuss a land/property opportunity in Raipur.";
@@ -15,7 +15,7 @@ document.getElementById("searchForm")?.addEventListener("submit",event=>{
 document.querySelectorAll(".inquire-btn").forEach(button=>button.addEventListener("click",()=>{
  document.querySelector("#buyerForm [name=requirement]").value=button.dataset.property.toLowerCase().includes("industrial")?"Industrial land":button.dataset.property.toLowerCase().includes("large")?"1 acre+ land":"Resale plot";
  document.querySelector("#buyerForm [name=location]").value=button.dataset.property.toLowerCase().includes("sejbahar")?"Sejbahar":button.dataset.property.toLowerCase().includes("siltara")?"Siltara":"Old Dhamtari Road";
- document.getElementById("buyer-lead").scrollIntoView({behavior:"smooth"});
+ document.getElementById("buyerFormSection")?.scrollIntoView({behavior:"smooth"});
 }));
 async function submitLead(form,statusEl,buildPayload){
  const payload=buildPayload(new FormData(form)),button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent="Submitting…";
