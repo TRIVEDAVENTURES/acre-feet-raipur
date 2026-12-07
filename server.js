@@ -99,4 +99,28 @@ app.patch("/api/admin/enquiries/:id",adminOnly,async(req,res)=>{
 
 app.use(express.static("."));
 app.get("/admin",(req,res)=>res.sendFile(process.cwd()+"/admin.html"));
+
+app.post("/api/owner-submissions",async(req,res)=>{
+  const p=req.body||{};
+  const requiredFields=["name","phone","location","property_category","area_size","expected_rate"];
+  if(requiredFields.some(k=>!String(p[k]||"").trim())) return res.status(400).json({error:"Please complete all required property details"});
+  if(String(p.name).length>120||String(p.phone).length>30||String(p.location).length>200||String(p.media_links||"").length>4000||String(p.property_details||"").length>5000) return res.status(400).json({error:"Some submitted details are too long"});
+  try{
+    const q=await db(`INSERT INTO owner_submissions(name,phone,location,property_category,area_size,expected_rate,map_link,media_links,property_details)
+    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
+    [p.name.trim(),p.phone.trim(),p.location.trim(),p.property_category.trim(),p.area_size.trim(),p.expected_rate.trim(),p.map_link||"",p.media_links||"",p.property_details||""]);
+    res.status(201).json({ok:true,id:q.rows[0].id});
+  }catch{res.status(503).json({error:"Property submission could not be saved"});}
+});
+app.get("/api/admin/owner-submissions",adminOnly,async(_req,res)=>{
+  try{res.json((await db("SELECT * FROM owner_submissions ORDER BY created_at DESC")).rows);}
+  catch{res.status(503).json({error:"Could not load owner submissions"});}
+});
+app.patch("/api/admin/owner-submissions/:id",adminOnly,async(req,res)=>{
+  const {status,admin_notes=""}=req.body||{};
+  if(!["pending","reviewing","approved","rejected"].includes(status)) return res.status(400).json({error:"Invalid review status"});
+  try{const q=await db("UPDATE owner_submissions SET status=$1,admin_notes=$2,updated_at=NOW() WHERE id=$3 RETURNING *",[status,String(admin_notes).slice(0,3000),req.params.id]);if(!q.rowCount)return res.status(404).json({error:"Submission not found"});res.json(q.rows[0]);}
+  catch{res.status(503).json({error:"Could not update submission"});}
+});
+
 app.listen(port,()=>console.log("ACRE & FEET API listening on",port));
