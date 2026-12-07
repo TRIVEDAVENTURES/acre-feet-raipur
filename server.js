@@ -55,9 +55,19 @@ app.get("/api/properties",async(req,res)=>{
     add("location",req.query.location);
     add("property_type",req.query.type);
     if(req.query.q){values.push("%"+String(req.query.q).trim()+"%");const n=values.length;where.push("(title ILIKE $"+n+" OR location ILIKE $"+n+" OR description ILIKE $"+n+")");}
-    const result=await db("SELECT id,title,location,property_type,land_size,area_value,area_unit,price,price_unit,image_url,description,featured FROM properties WHERE "+where.join(" AND ")+" ORDER BY featured DESC,created_at DESC LIMIT 60",values);
+    if(Number.isFinite(Number(req.query.minPrice))&&req.query.minPrice!==""){values.push(Number(req.query.minPrice));where.push("price >= $"+values.length);}
+    if(Number.isFinite(Number(req.query.maxPrice))&&req.query.maxPrice!==""){values.push(Number(req.query.maxPrice));where.push("price <= $"+values.length);}
+    if(Number.isFinite(Number(req.query.minArea))&&req.query.minArea!==""){values.push(Number(req.query.minArea));where.push("area_value >= $"+values.length);}
+    if(req.query.areaUnit){values.push(String(req.query.areaUnit));where.push("area_unit = $"+values.length);}
+    const sorts={newest:"created_at DESC",price_asc:"price ASC NULLS LAST",price_desc:"price DESC NULLS LAST",area_desc:"area_value DESC NULLS LAST"};
+    const order=sorts[req.query.sort]||"featured DESC,created_at DESC";
+    const result=await db("SELECT id,title,location,property_type,land_size,area_value,area_unit,price,price_unit,image_url,description,featured FROM properties WHERE "+where.join(" AND ")+" ORDER BY "+order+" LIMIT 60",values);
     res.json(result.rows);
   } catch {res.status(503).json({error:"Listings are temporarily unavailable"});}
+});
+app.get("/api/properties/:id",async(req,res)=>{
+  try{const q=await db("SELECT id,title,location,property_type,land_size,area_value,area_unit,price,price_unit,image_url,description,featured FROM properties WHERE id=$1 AND status='published'",[req.params.id]);if(!q.rowCount)return res.status(404).json({error:"Property not found"});res.json(q.rows[0]);}
+  catch{res.status(503).json({error:"Property details are temporarily unavailable"});}
 });
 app.get("/api/admin/properties",adminOnly,async(_req,res)=>{
   try{res.json((await db("SELECT * FROM properties ORDER BY created_at DESC")).rows);}catch{res.status(503).json({error:"Database unavailable"});}
