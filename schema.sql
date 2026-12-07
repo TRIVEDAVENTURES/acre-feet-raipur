@@ -27,3 +27,22 @@ CREATE TABLE IF NOT EXISTS enquiries (
 );
 CREATE INDEX IF NOT EXISTS properties_status_created_idx ON properties(status, created_at DESC);
 CREATE INDEX IF NOT EXISTS enquiries_status_created_idx ON enquiries(status, created_at DESC);
+
+
+CREATE TABLE IF NOT EXISTS owner_submissions (
+  id BIGSERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  location TEXT NOT NULL,
+  property_category TEXT NOT NULL,
+  area_size TEXT NOT NULL,
+  expected_rate TEXT NOT NULL,
+  map_link TEXT DEFAULT '',
+  media_links TEXT DEFAULT '',
+  property_details TEXT DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','reviewing','approved','rejected')),
+  admin_notes TEXT DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS owner_submissions_status_created_idx ON owner_submissions(status, created_at DESC);
