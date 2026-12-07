@@ -159,3 +159,42 @@ body{background:#101511;color:#f7f3e9}
  .reference-actions strong{font-size:16px}
  .listing-grid{grid-template-columns:1fr}
 }
+
+
+/* FINAL TYPOGRAPHY SYSTEM */
+body,button,input,select,textarea{font-family:'Manrope',sans-serif}
+.brand-copy b,.reference-hero h1,.reference-category h2,.section-heading h2,
+.listing-card h3,.detail-title h2,.form-panel h2,.bottom-cta h2{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:700;
+  letter-spacing:-.018em;
+}
+.brand-copy b{font-size:36px;line-height:.95;letter-spacing:.015em}
+.brand-copy small{font-family:'Manrope',sans-serif;font-weight:600;letter-spacing:.28em}
+.main-nav,.header-call{font-family:'Manrope',sans-serif;font-weight:600}
+.reference-kicker{font-family:'Manrope',sans-serif;font-size:11px;font-weight:700;letter-spacing:.3em}
+.reference-hero h1{font-size:clamp(64px,7vw,102px);font-weight:600;line-height:.88;letter-spacing:.015em}
+.reference-hero>p{font-family:'Manrope',sans-serif;font-size:15px;font-weight:500;letter-spacing:.015em}
+.reference-locations{font-family:'Manrope',sans-serif;font-size:11px;font-weight:600;letter-spacing:.025em}
+.reference-category h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(42px,4.1vw,62px);font-weight:700;line-height:.88;letter-spacing:.005em}
+.reference-category h2 small{font-family:'Manrope',sans-serif;font-size:.48em;letter-spacing:.08em}
+.reference-category p{font-family:'Manrope',sans-serif;font-size:12px;line-height:1.8;font-weight:500}
+.reference-category b{font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:4px}
+.reference-actions strong{font-family:'Manrope',sans-serif;font-size:18px;font-weight:800;letter-spacing:.045em}
+.reference-actions small{font-family:'Manrope',sans-serif;font-size:10px;font-weight:500;letter-spacing:.02em}
+.reference-trust b{font-family:'Manrope',sans-serif;font-size:12px;font-weight:800;letter-spacing:.01em}
+.reference-trust small{font-family:'Manrope',sans-serif;font-size:10px;font-weight:500}
+.section-heading h2{font-size:38px;font-weight:700}
+.listing-card h3{font-size:22px;font-weight:700;line-height:1.02}
+.detail-title h2,.form-panel h2,.bottom-cta h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700}
+.detail-columns h3,.detail-description h3{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:.025em}
+@media(max-width:760px){
+ .brand-copy b{font-size:23px}
+ .reference-hero h1{font-size:clamp(48px,12vw,68px)}
+ .reference-hero>p{font-size:12px}
+ .reference-category h2{font-size:42px}
+ .reference-category p{font-size:11px}
+ .reference-actions strong{font-size:15px}
+ .section-heading h2{font-size:30px}
+ .listing-card h3{font-size:19px}
+}
