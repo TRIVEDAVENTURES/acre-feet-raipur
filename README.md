@@ -2,24 +2,40 @@
 
 Mobile-first land discovery website for Raipur, Chhattisgarh.
 
-## Included
+## Frontend
 - Responsive branded landing page
 - Location, property-type and land-size filters against illustrative sample cards
 - Large land desk (1 acre+)
-- Landowner enquiry form that prepares a WhatsApp message
-- Mobile menu and WhatsApp enquiry links
+- WhatsApp enquiry handoff (number intentionally left blank for later configuration)
+- Mobile menu
 
-## Required before public marketing
-1. Set `WHATSAPP_NUMBER` in `app.js` to the verified business number in international digits-only format (India: 91 + 10 digits).
-2. Replace sample listing cards with verified inventory only.
-3. Replace sample photos with licensed, relevant property photography.
-4. Add a privacy notice and consent wording.
-5. Connect a secure backend/database and admin panel before presenting enquiries as saved records.
+## Admin/API foundation added
+- `/admin` private control-desk interface
+- Property CRUD API with draft/published/sold/archived states and featured flag
+- Enquiry inbox and status updates
+- PostgreSQL schema in `schema.sql`
+- Session-cookie admin login; credentials are server-side environment variables only
 
-## Current limitations
-This is a static frontend. It does not store leads in a database, authenticate admins, verify title/ownership, or provide live inventory. Enquiries are handed to WhatsApp after the user presses Send.
+## Important deployment status
+The existing Render service `acre-feet-raipur` is a **Static Site**. It will continue serving the public frontend and the new admin HTML/CSS/JS files, but it cannot run `server.js`. Therefore, the admin interface and API are **not live/connected yet**. Do not enter or publish real customer data until the backend is deployed and verified.
 
-## Render static deployment
+The backend is designed as a separate Node web service, leaving the current static website untouched. Before enabling it:
+1. Provision a PostgreSQL database (Neon or another PostgreSQL provider) and run `schema.sql`.
+2. Deploy this repository as a separate Node web service with build command `npm install` and start command `npm start`.
+3. Set server-side environment variables: `DATABASE_URL`, `ADMIN_PASSWORD`, `SESSION_SECRET`, `NODE_ENV=production`, and `ALLOWED_ORIGIN` (the exact public website origin).
+4. Configure the frontend/API origin and test login, property create/edit/publish, and enquiry capture.
+5. Use a strong unique admin password and session secret. Never put secrets in frontend files or commit them to GitHub.
+
+## Data and listing integrity
+- Existing sample listing cards are illustrative, not verified live inventory.
+- Property images are currently entered as image URLs; no image upload/storage service is connected.
+- The enquiry API is available in the backend foundation, but the current public form still hands off to WhatsApp and does not save to the database.
+- No title/ownership verification is implied.
+
+## WhatsApp
+Set `WHATSAPP_NUMBER` in `app.js` only when the business number is ready (India: 91 + 10 digits, digits only).
+
+## Existing Render static deployment
 - Build command: `echo static`
 - Publish directory: `.`
 - Branch: `main`
