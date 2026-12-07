@@ -1,0 +1,29 @@
+CREATE TABLE IF NOT EXISTS properties (
+  id BIGSERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  location TEXT NOT NULL,
+  property_type TEXT NOT NULL,
+  land_size TEXT NOT NULL,
+  area_value NUMERIC,
+  area_unit TEXT DEFAULT 'sq.ft.',
+  price NUMERIC,
+  price_unit TEXT DEFAULT 'total',
+  image_url TEXT,
+  description TEXT DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','published','sold','archived')),
+  featured BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS enquiries (
+  id BIGSERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  email TEXT DEFAULT '',
+  requirement TEXT DEFAULT '',
+  property_id BIGINT REFERENCES properties(id) ON DELETE SET NULL,
+  status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new','contacted','closed')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS properties_status_created_idx ON properties(status, created_at DESC);
+CREATE INDEX IF NOT EXISTS enquiries_status_created_idx ON enquiries(status, created_at DESC);
