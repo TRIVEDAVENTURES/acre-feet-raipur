@@ -32,3 +32,7 @@
 @media(max-width:1050px){.hero-shell{grid-template-columns:minmax(0,1.3fr) minmax(350px,1fr)}.property-detail{padding:10px}.hero-main{min-height:390px}.search-panel{grid-template-columns:1fr 1fr}.search-panel .size-select{display:none}.search-panel button{min-height:43px}}
 @media(max-width:760px){.hero-shell{display:flex;flex-direction:column}.left-column{width:100%}.hero-main{min-height:430px}.property-detail{position:static;max-height:none;overflow:visible;margin:14px 4%;width:92%;}.category-cards{grid-template-columns:1fr 1fr;padding:12px 4%}.trust-row{grid-template-columns:repeat(2,1fr);gap:12px 0}.trust-row div{min-height:60px}.trust-row div:nth-child(2n){border-right:0}.trust-row div:last-child{grid-column:auto}.listings-section{padding:30px 4%}.listing-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.category-cards{grid-template-columns:1fr}.listing-grid{grid-template-columns:1fr}}
+
+/* Reference logo mark */
+.brand-mark{width:54px;height:44px;flex-shrink:0;color:#d9a63d;display:block}.brand-copy b{letter-spacing:.04em}.brand-copy small{letter-spacing:.2em}
+@media(max-width:760px){.brand-mark{width:42px;height:36px}}
