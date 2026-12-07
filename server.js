@@ -51,8 +51,25 @@ app.get("/api/admin/me",adminOnly,(_req,res)=>res.json({authenticated:true}));
 app.get("/api/properties",async(req,res)=>{
   try {
     const values=[], where=["status='published'"];
+    const add=(column,value)=>{if(value){values.push("%"+String(value).trim().replace(/[\\%_]/g,"\\app.get("/api/properties",async(req,res)=>{
+  try {
+    const values=[], where=["status='published'"];
     if(req.query.location){values.push(req.query.location);where.push(`location ILIKE $ ${values.length}`.replace("$ ","$"));}
     const result=await db("SELECT id,title,location,property_type,land_size,area_value,area_unit,price,price_unit,image_url,description,featured FROM properties WHERE "+where.join(" AND ")+" ORDER BY featured DESC,created_at DESC");
+    res.json(result.rows);
+  } catch {res.status(503).json({error:"Listings are temporarily unavailable"});}
+});")+"%");where.push(column+" ILIKE $"+values.length+" ESCAPE '\\\\'");}};
+    add("location",req.query.location);
+    add("property_type",req.query.type);
+    if(req.query.q){const term="%"+String(req.query.q).trim().replace(/[\\%_]/g,"\\app.get("/api/properties",async(req,res)=>{
+  try {
+    const values=[], where=["status='published'"];
+    if(req.query.location){values.push(req.query.location);where.push(`location ILIKE $ ${values.length}`.replace("$ ","$"));}
+    const result=await db("SELECT id,title,location,property_type,land_size,area_value,area_unit,price,price_unit,image_url,description,featured FROM properties WHERE "+where.join(" AND ")+" ORDER BY featured DESC,created_at DESC");
+    res.json(result.rows);
+  } catch {res.status(503).json({error:"Listings are temporarily unavailable"});}
+});")+"%";values.push(term);const n=values.length;where.push("(title ILIKE $"+n+" OR location ILIKE $"+n+" OR description ILIKE $"+n+")");}
+    const result=await db("SELECT id,title,location,property_type,land_size,area_value,area_unit,price,price_unit,image_url,description,featured FROM properties WHERE "+where.join(" AND ")+" ORDER BY featured DESC,created_at DESC LIMIT 60",values);
     res.json(result.rows);
   } catch {res.status(503).json({error:"Listings are temporarily unavailable"});}
 });
