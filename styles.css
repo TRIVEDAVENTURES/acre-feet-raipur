@@ -62,3 +62,15 @@
 .bottom-cta{padding-top:48px;padding-bottom:48px}.bottom-cta>a{background:var(--gold2);color:var(--green);padding:16px 23px}
 @media(max-width:900px){.hero{gap:20px;padding:45px 4%}.hero-content{width:55%}.hero-lead-card{width:42%;padding:19px}.hero h1{font-size:clamp(42px,6vw,58px)}}
 @media(max-width:760px){.hero{min-height:0;height:auto;padding:54px 4% 38px;display:flex;flex-direction:column;align-items:stretch;gap:22px}.hero-content{width:100%;margin:0;padding:0 0 10px}.hero h1{font-size:clamp(43px,11vw,60px)}.hero-content>p{font-size:12px}.hero-stamp{display:none}.hero-lead-card{width:100%;margin:0;padding:21px;border-radius:7px}.hero-lead-card h2{font-size:25px}.hero-lead-card input,.hero-lead-card select{height:46px}.hero-proof{margin-top:22px}.priority-card{min-height:255px}.listing-card>img{height:150px}.category-card-body h3{font-size:21px}.forms-section{padding-top:28px}.form-panel{padding:20px}.bottom-cta{padding:34px 5%}.bottom-cta>a{width:100%;text-align:center}}
+
+
+/* Final conversion polish */
+.hero-image{background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90')}
+.floating-wa{position:fixed;right:24px;bottom:24px;z-index:80;display:inline-flex;align-items:center;gap:12px;padding:14px 19px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:#147448;color:#fff;font-size:11px;font-weight:900;letter-spacing:.02em;box-shadow:0 12px 32px rgba(0,0,0,.24);transition:transform .2s,box-shadow .2s}
+.floating-wa:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.3)}
+.floating-wa b{font-size:17px}
+.header-call:hover{background:var(--gold2);color:var(--green)}
+.btn,.search-button,.form-panel button,.hero-lead-card form>button,.inquire-btn{transition:transform .18s,background .18s,box-shadow .18s}
+.btn:hover,.search-button:hover,.form-panel button:hover,.hero-lead-card form>button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(8,37,29,.18)}
+.form-panel input:focus,.form-panel select:focus,.form-panel textarea:focus,.hero-lead-card input:focus,.hero-lead-card select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,155,75,.13);outline:none}
+@media(max-width:760px){.floating-wa{right:12px;bottom:12px;padding:13px 17px}.mobile-wa{display:none!important}.site-footer{padding-bottom:25px}}
