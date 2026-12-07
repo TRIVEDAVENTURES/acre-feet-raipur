@@ -37,3 +37,19 @@ document.getElementById("sellerForm")?.addEventListener("submit",e=>{
  e.preventDefault();const f=e.currentTarget,d=new FormData(f);
  postForm(f,"/api/owner-submissions",{name:d.get("name"),phone:d.get("phone"),location:d.get("location"),property_category:d.get("landType"),area_size:d.get("area"),expected_rate:d.get("rate"),map_link:d.get("mapLink"),media_links:d.get("mediaLinks"),property_details:d.get("notes")},document.getElementById("sellerStatus"),"धन्यवाद! आपकी property details review के लिए submit हो गई हैं।");
 });
+
+/* Short hero form: captures high-intent enquiries through the same lead API */
+document.getElementById("quickLeadForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();const form=e.currentTarget,d=new FormData(form),status=document.getElementById("quickLeadStatus"),button=form.querySelector("button");
+ const phone=String(d.get("phone")||"").replace(/\D/g,"").slice(-10);
+ if(!/^[6-9]\d{9}$/.test(phone)){status.textContent="Please enter a valid 10-digit Indian mobile number.";return;}
+ button.disabled=true;button.textContent="Sending…";
+ try{
+  const requirement=["QUICK WEBSITE LEAD","Interest: "+d.get("interest"),"Preferred location: "+(d.get("location")||"Not specified"),"Source: Homepage quick form"].join(" | ");
+  const res=await fetch(API_BASE_URL+"/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"Website Visitor",phone,requirement})});
+  const result=await res.json();if(!res.ok)throw new Error(result.error||"Could not submit");
+  status.textContent="Thank you! Your requirement is received. We’ll connect with you.";
+  form.reset();
+ }catch(err){status.textContent="Could not submit right now. Please WhatsApp us directly.";console.error(err);}
+ finally{button.disabled=false;button.innerHTML='Get a Call Back <b>↗</b>';}
+});
