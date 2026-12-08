@@ -136,4 +136,68 @@ app.patch("/api/admin/owner-submissions/:id",adminOnly,async(req,res)=>{
   catch{res.status(503).json({error:"Could not update submission"});}
 });
 
-app.listen(port,()=>console.log("ACRE & FEET API listening on",port));
+// CRM fields are added safely to the existing enquiry records (no lead data is replaced).
+async function ensureCrmSchema(){
+  await db(`ALTER TABLE enquiries
+    ADD COLUMN IF NOT EXISTS assigned_to TEXT NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS follow_up_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS site_visit_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS deal_stage TEXT NOT NULL DEFAULT 'new',
+    ADD COLUMN IF NOT EXISTS budget TEXT NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS preferred_location TEXT NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS notes TEXT NOT NULL DEFAULT ''`);
+  await db("CREATE INDEX IF NOT EXISTS enquiries_follow_up_idx ON enquiries(follow_up_at)");
+  await db("CREATE INDEX IF NOT EXISTS enquiries_site_visit_idx ON enquiries(site_visit_at)");
+}
+app.get("/api/admin/crm/summary",adminOnly,async(_req,res)=>{
+  try{
+    const q=await db(`SELECT
+      COUNT(*)::int AS total,
+      COUNT(*) FILTER (WHERE status='new')::int AS new_leads,
+      COUNT(*) FILTER (WHERE follow_up_at IS NOT NULL AND follow_up_at::date=CURRENT_DATE AND status<>'closed')::int AS follow_ups_today,
+      COUNT(*) FILTER (WHERE follow_up_at<CURRENT_TIMESTAMP AND status<>'closed')::int AS overdue_follow_ups,
+      COUNT(*) FILTER (WHERE site_visit_at::date=CURRENT_DATE AND status<>'closed')::int AS visits_today,
+      COUNT(*) FILTER (WHERE site_visit_at IS NOT NULL AND site_visit_at>=CURRENT_TIMESTAMP AND status<>'closed')::int AS upcoming_visits,
+      COUNT(*) FILTER (WHERE deal_stage='negotiation' AND status<>'closed')::int AS negotiations,
+      COUNT(*) FILTER (WHERE deal_stage='booked')::int AS booked
+      FROM enquiries`);
+    const stages=await db("SELECT deal_stage,COUNT(*)::int AS count FROM enquiries WHERE status<>'closed' GROUP BY deal_stage ORDER BY deal_stage");
+    res.json({metrics:q.rows[0],stages:stages.rows});
+  }catch{res.status(503).json({error:"CRM dashboard unavailable. Database migration may still be running."});}
+});
+app.get("/api/admin/crm/tasks",adminOnly,async(_req,res)=>{
+  try{
+    const q=await db(`SELECT id,name,phone,requirement,status,assigned_to,follow_up_at,site_visit_at,deal_stage,budget,preferred_location,notes,created_at
+      FROM enquiries WHERE status<>'closed' ORDER BY
+      CASE WHEN follow_up_at<CURRENT_TIMESTAMP THEN 0 WHEN site_visit_at>=CURRENT_TIMESTAMP THEN 1 ELSE 2 END,
+      COALESCE(follow_up_at,site_visit_at,created_at) ASC LIMIT 250`);
+    res.json(q.rows);
+  }catch{res.status(503).json({error:"Could not load CRM tasks"});}
+});
+app.patch("/api/admin/crm/leads/:id",adminOnly,async(req,res)=>{
+  const p=req.body||{};
+  const allowedStages=["new","qualified","site_visit","negotiation","booked","lost"];
+  if(p.deal_stage!==undefined&&!allowedStages.includes(p.deal_stage))return res.status(400).json({error:"Invalid sales stage"});
+  if(p.status!==undefined&&!["new","contacted","closed"].includes(p.status))return res.status(400).json({error:"Invalid lead status"});
+  const fields={assigned_to:"assigned_to",follow_up_at:"follow_up_at",site_visit_at:"site_visit_at",deal_stage:"deal_stage",budget:"budget",preferred_location:"preferred_location",notes:"notes",status:"status"};
+  const sets=[],values=[];
+  for(const [key,col] of Object.entries(fields)){
+    if(Object.prototype.hasOwnProperty.call(p,key)){
+      const value=p[key]===""?null:p[key];
+      values.push(value);sets.push(col+"=$"+values.length);
+    }
+  }
+  if(!sets.length)return res.status(400).json({error:"No CRM fields supplied"});
+  if(p.follow_up_at!==undefined&&p.follow_up_at!==null&&p.follow_up_at!==""&&!Number.isFinite(Date.parse(p.follow_up_at)))return res.status(400).json({error:"Invalid follow-up date"});
+  if(p.site_visit_at!==undefined&&p.site_visit_at!==null&&p.site_visit_at!==""&&!Number.isFinite(Date.parse(p.site_visit_at)))return res.status(400).json({error:"Invalid site visit date"});
+  try{
+    values.push(req.params.id);
+    const q=await db("UPDATE enquiries SET "+sets.join(",")+" WHERE id=$"+values.length+" RETURNING *",values);
+    if(!q.rowCount)return res.status(404).json({error:"Lead not found"});
+    res.json(q.rows[0]);
+  }catch{res.status(503).json({error:"Could not update lead"});}
+});
+ensureCrmSchema().then(()=>app.listen(port,()=>console.log("ACRE & FEET API listening on",port))).catch(err=>{
+  console.error("CRM schema setup failed:",err.message);
+  app.listen(port,()=>console.log("ACRE & FEET API listening; CRM schema setup needs attention"));
+});
