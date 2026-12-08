@@ -183,7 +183,7 @@ app.patch("/api/admin/crm/leads/:id",adminOnly,async(req,res)=>{
   const sets=[],values=[];
   for(const [key,col] of Object.entries(fields)){
     if(Object.prototype.hasOwnProperty.call(p,key)){
-      const value=p[key]===""?null:p[key];
+      const value=(key==="follow_up_at"||key==="site_visit_at")&&p[key]===""?null:p[key];
       values.push(value);sets.push(col+"=$"+values.length);
     }
   }
