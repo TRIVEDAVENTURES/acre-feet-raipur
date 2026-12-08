@@ -36,7 +36,7 @@ async function loadCrm(){
 $("#refreshCrm").onclick=loadCrm;
 $("#crmTasks").addEventListener("click",async e=>{
  const b=e.target.closest("[data-save-crm]");if(!b)return;const card=b.closest("[data-lead]"),data={};
- ["assigned_to","deal_stage","follow_up_at","site_visit_at","budget","preferred_location","notes"].forEach(k=>data[k]=card.querySelector("[name='"+k+"']").value);
+ ["assigned_to","deal_stage","follow_up_at","site_visit_at","budget","preferred_location","notes"].forEach(k=>{const value=card.querySelector("[name='"+k+"']").value;data[k]=(k==="follow_up_at"||k==="site_visit_at")&&value?new Date(value).toISOString():value;});
  b.disabled=true;b.textContent="Saving…";
  try{await api("/api/admin/crm/leads/"+b.dataset.saveCrm,{method:"PATCH",body:JSON.stringify(data)});$("#crmMessage").textContent="Lead #"+b.dataset.saveCrm+" updated successfully.";loadCrm();}
  catch(err){$("#crmMessage").textContent=err.message;b.disabled=false;b.textContent="Save updates";}
