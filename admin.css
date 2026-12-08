@@ -32,3 +32,81 @@ input:focus,select:focus,textarea:focus{outline:2px solid #c69b50;outline-offset
 .crm-card-actions button{font-size:10px;padding:10px 14px}
 @media(max-width:850px){.crm-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.crm-columns{grid-template-columns:1fr}}
 @media(max-width:520px){.crm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-edit-grid{grid-template-columns:1fr}.crm-wide{grid-column:auto}}
+
+
+
+/* ACRE & FEET · Executive CRM visual system */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+ --paper:#071a14;--ink:#f1eee4;--muted:#9aa99e;--line:rgba(218,190,132,.18);
+ --blue:#d8b978;--white:#10271e;--gold:#d8b978;--gold-soft:#f0dfb8;
+ --panel:#10271e;--panel2:#142f24;--green:#1d4935;--danger:#d98f79;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:14px 'DM Sans',sans-serif;
+ background:radial-gradient(ellipse at 12% 0%,rgba(42,91,62,.34),transparent 38%),radial-gradient(ellipse at 92% 16%,rgba(151,117,58,.12),transparent 30%),#071a14}
+.shell{max-width:1320px;margin:auto;padding:28px 34px 70px}
+header{height:76px;border-bottom:1px solid var(--line);margin-bottom:48px;gap:16px}
+header>a:first-child{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#e6cf9a,#b58b48);color:#10271e;border:0;font:800 16px Manrope;box-shadow:0 8px 24px #0005}
+header>a:first-child span{color:#10271e}
+header b{font:800 13px Manrope;letter-spacing:.16em}
+header small{color:#b7a77f;font:9px 'DM Sans';letter-spacing:.2em}
+.back{color:#d8c69e;font-size:12px}
+.intro{align-items:flex-end;margin-bottom:26px}
+.kicker{color:#c5a96e;font:700 9px 'DM Sans';letter-spacing:.22em;text-transform:uppercase}
+h1{font:800 clamp(38px,5vw,58px) Manrope;letter-spacing:-.065em;margin:8px 0 0;color:#f4f0e5}
+h2{font:800 23px Manrope;letter-spacing:-.045em;margin:4px 0;color:#f3efe5}
+h3{font:700 14px Manrope;color:#e7d9b9;letter-spacing:.01em}
+.panel{background:linear-gradient(145deg,rgba(20,47,36,.97),rgba(12,34,25,.98));border:1px solid rgba(218,190,132,.19);border-radius:20px;padding:28px;box-shadow:0 22px 70px rgba(0,0,0,.19);margin-top:16px}
+.login{max-width:490px;margin:10vh auto;padding:38px}
+.login h1{font-size:43px;margin-bottom:28px}
+label{color:#b5b9a9;font:700 9px 'DM Sans';letter-spacing:.13em}
+input,select,textarea{border:1px solid rgba(218,190,132,.2);border-radius:10px;background:#091e16;color:#f5f0e5;padding:13px 14px;font:13px 'DM Sans';transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#68796e}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#d8b978;box-shadow:0 0 0 3px rgba(216,185,120,.12)}
+button{border:1px solid #e1c58a;border-radius:10px;background:linear-gradient(135deg,#e5cc91,#c49c5a);color:#17271d;padding:12px 17px;font:800 11px 'DM Sans';letter-spacing:.04em;transition:transform .18s,filter .18s,box-shadow .18s}
+button:hover{transform:translateY(-1px);filter:brightness(1.07);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+.quiet,.tab{background:rgba(255,255,255,.025);color:#d8d4c7;border:1px solid var(--line)}
+.quiet:hover,.tab:hover{background:rgba(216,185,120,.08);color:#f4dfb0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px;padding:7px;border:1px solid var(--line);background:rgba(4,19,13,.55);border-radius:14px;width:max-content;max-width:100%}
+.tab{border:0;border-radius:9px;padding:11px 17px;font-size:11px}
+.tab.active{background:linear-gradient(135deg,#e4cb91,#c39b59);color:#14261c;box-shadow:0 4px 14px #0003}
+.panel-head{padding-bottom:19px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.fields{gap:18px}
+.check{color:#d6d0be}
+.records{margin-top:12px}
+.record{border-top:1px solid var(--line);padding:18px 4px}
+.record b{font:700 13px Manrope;color:#f1e9d7}
+.record p{color:#9eaa9e;line-height:1.65}
+.record-actions{align-items:center}
+.record-actions .quiet{background:transparent;color:#d9c99f}
+.message{color:#d8b978;line-height:1.6}
+.foot{color:#718176;font:9px 'DM Sans';letter-spacing:.2em;margin-top:55px}
+.crm-metrics{gap:12px;margin:24px 0 30px}
+.crm-metric{position:relative;overflow:hidden;padding:20px 18px;border:1px solid rgba(218,190,132,.22);border-radius:15px;background:linear-gradient(145deg,#173a2a,#0d251b);box-shadow:0 12px 28px #0002;min-height:112px}
+.crm-metric:after{content:"";position:absolute;width:80px;height:80px;border:1px solid rgba(216,185,120,.12);border-radius:50%;right:-30px;top:-34px;box-shadow:0 0 0 12px rgba(216,185,120,.025),0 0 0 24px rgba(216,185,120,.02)}
+.crm-metric span{font:700 9px 'DM Sans';letter-spacing:.13em;text-transform:uppercase;color:#b8c2b2;max-width:110px}
+.crm-metric b{font:800 31px Manrope;color:#f0d9a5;margin-top:13px}
+.crm-columns{grid-template-columns:minmax(0,1.7fr) minmax(250px,.75fr);gap:28px}
+.crm-columns>section{min-width:0}
+.crm-columns h3{font:800 14px Manrope;margin:0 0 15px;color:#e7d8b5}
+.crm-stages{border:1px solid var(--line);border-radius:15px;padding:8px 16px;background:rgba(5,20,14,.35)}
+.stage-row{border-color:rgba(218,190,132,.12);padding:15px 3px;color:#b9c4b8;font-size:12px}
+.stage-row b{font:800 16px Manrope;color:#e5c987}
+.crm-lead{border:1px solid rgba(218,190,132,.17);border-radius:15px;padding:20px;margin:0 0 12px;background:linear-gradient(145deg,rgba(22,49,37,.95),rgba(12,32,23,.95));box-shadow:0 8px 26px rgba(0,0,0,.12)}
+.crm-lead-head b{font:800 13px Manrope;color:#f1e8d5}
+.crm-lead-head p{color:#b1bcaf;font-size:12px;margin:7px 0}
+.crm-lead-head small{color:#788c7e;font-size:10px}
+.crm-stage-tag{border:1px solid rgba(216,185,120,.3);border-radius:20px;background:rgba(216,185,120,.1);color:#e8cf98;padding:7px 11px;font:700 9px 'DM Sans';letter-spacing:.07em;text-transform:uppercase}
+.crm-edit-grid{gap:13px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(218,190,132,.12)}
+.crm-edit-grid label{font-size:9px}
+.crm-edit-grid input,.crm-edit-grid select,.crm-edit-grid textarea{background:#081c14}
+.crm-card-actions{margin-top:17px;padding-top:14px;border-top:1px solid rgba(218,190,132,.12)}
+.crm-card-actions a{color:#d9bd7d;text-decoration:none;font-size:11px}
+.crm-card-actions a:hover{text-decoration:underline}
+.crm-card-actions button{min-width:125px}
+.listing-empty{padding:25px;border:1px dashed var(--line);border-radius:12px;color:#aab6a8}
+a{transition:color .2s}
+@media(max-width:850px){.shell{padding:20px 18px 50px}.crm-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.crm-columns{grid-template-columns:1fr}.panel{padding:22px}}
+@media(max-width:560px){.shell{padding:14px 12px 40px}header{margin-bottom:30px}.intro{align-items:center}.intro h1{font-size:39px}.panel{padding:17px;border-radius:15px}.login{margin:7vh auto;padding:25px}.crm-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.crm-metric{padding:15px;min-height:100px}.crm-metric b{font-size:26px}.crm-lead{padding:15px}.crm-lead-head{flex-direction:column}.crm-edit-grid{grid-template-columns:1fr}.crm-wide{grid-column:auto}nav{width:100%;gap:4px}.tab{flex:1;padding:10px 7px;font-size:10px}.panel-head{gap:12px}}
