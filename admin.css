@@ -7,3 +7,28 @@ button{background:#062b20;color:#f1d9a6;border:1px solid #c69b50}
 .tab.active{background:#062b20;color:#f1d9a6;border-color:#c69b50}
 input:focus,select:focus,textarea:focus{outline:2px solid #c69b50;outline-offset:1px}
 .message{color:#456b51}
+
+.crm-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:22px 0}
+.crm-metric{padding:17px;background:#082d21;color:#f5e6c8;border:1px solid #b88d4c;min-width:0}
+.crm-metric span{display:block;font:9px monospace;letter-spacing:.06em;opacity:.8;line-height:1.5}
+.crm-metric b{display:block;font-size:27px;margin-top:8px}
+.crm-columns{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,.8fr);gap:25px}
+.crm-columns h3{font-size:16px;margin:12px 0}
+.crm-stages{border:1px solid var(--line);padding:14px}
+.stage-row{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid var(--line);font-size:12px}
+.stage-row:last-child{border-bottom:0}
+.stage-row b{font-size:15px}
+.crm-lead{padding:18px 0;border-top:1px solid var(--line)}
+.crm-lead-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.crm-lead-head p{font-size:11px;color:var(--muted);margin:5px 0}
+.crm-lead-head small{font-size:10px;color:var(--muted)}
+.crm-stage-tag{padding:6px 9px;background:#f1e7d3;color:#183a2a;font-size:9px;font-weight:800;white-space:nowrap}
+.crm-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.crm-edit-grid label{font-size:9px}
+.crm-edit-grid input,.crm-edit-grid select,.crm-edit-grid textarea{font-size:12px;padding:10px}
+.crm-wide{grid-column:1/-1}
+.crm-card-actions{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.crm-card-actions a{font-size:11px;color:#1e6a42;font-weight:800}
+.crm-card-actions button{font-size:10px;padding:10px 14px}
+@media(max-width:850px){.crm-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.crm-columns{grid-template-columns:1fr}}
+@media(max-width:520px){.crm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-edit-grid{grid-template-columns:1fr}.crm-wide{grid-column:auto}}
