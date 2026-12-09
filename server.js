@@ -23,7 +23,7 @@ app.use(express.json({ limit: "1mb" }));
 app.use(cookieSession({
   name: "af_admin",
   keys: [process.env.SESSION_SECRET || "not-configured"],
-  httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax",
+  httpOnly: true, secure: true, sameSite: "none",
   maxAge: 8 * 60 * 60 * 1000
 }));
 const db = (sql, values=[]) => {
