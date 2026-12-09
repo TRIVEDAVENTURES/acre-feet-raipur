@@ -110,3 +110,35 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px;padding:7px;border:1p
 a{transition:color .2s}
 @media(max-width:850px){.shell{padding:20px 18px 50px}.crm-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.crm-columns{grid-template-columns:1fr}.panel{padding:22px}}
 @media(max-width:560px){.shell{padding:14px 12px 40px}header{margin-bottom:30px}.intro{align-items:center}.intro h1{font-size:39px}.panel{padding:17px;border-radius:15px}.login{margin:7vh auto;padding:25px}.crm-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.crm-metric{padding:15px;min-height:100px}.crm-metric b{font-size:26px}.crm-lead{padding:15px}.crm-lead-head{flex-direction:column}.crm-edit-grid{grid-template-columns:1fr}.crm-wide{grid-column:auto}nav{width:100%;gap:4px}.tab{flex:1;padding:10px 7px;font-size:10px}.panel-head{gap:12px}}
+
+
+/* Premium property-entry refinement */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+body,button,input,select,textarea{font-family:'Plus Jakarta Sans','DM Sans',sans-serif}
+.shell{max-width:1380px}
+#properties.panel{padding:clamp(20px,3vw,34px)}
+#propertyForm{padding:24px;margin-top:20px;border:1px solid rgba(218,190,132,.2);border-radius:16px;background:linear-gradient(145deg,rgba(7,27,19,.56),rgba(15,42,30,.42))}
+#propertyForm .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px}
+#propertyForm label{font:700 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.105em;color:#d4c7a7;gap:9px}
+#propertyForm input,#propertyForm select,#propertyForm textarea{min-height:48px;border-radius:11px;padding:13px 15px;font:500 13px 'Plus Jakarta Sans',sans-serif;background:rgba(5,22,15,.88);border-color:rgba(218,190,132,.24)}
+#propertyForm textarea{min-height:104px;resize:vertical}
+#propertyForm .check{display:flex;align-items:center;gap:10px;align-self:end;min-height:48px;padding:12px 14px;border:1px solid rgba(218,190,132,.2);border-radius:11px;background:rgba(5,22,15,.5)}
+#propertyForm .check input{width:17px;min-height:17px;accent-color:#d8b978}
+#propertyForm .actions{gap:12px;padding-top:18px;border-top:1px solid rgba(218,190,132,.13)}
+#propertyForm .actions button{min-width:145px}
+#propertyForm .wide{grid-column:1/-1}
+#properties .panel-head h2{font-size:25px}
+#properties .panel-head button{white-space:nowrap}
+#propertyList .record{padding:20px 16px;border:1px solid rgba(218,190,132,.15);border-radius:13px;margin:10px 0;background:rgba(10,31,22,.56)}
+#propertyList .record p{font-size:11px;line-height:1.7}
+#propertyList .record-actions button{border-radius:9px}
+input:hover,select:hover,textarea:hover{border-color:rgba(216,185,120,.45)}
+button:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #e2c27e;outline-offset:3px}
+::selection{background:rgba(216,185,120,.3);color:#fff}
+@media(max-width:650px){
+ #propertyForm{padding:16px}
+ #propertyForm .fields{grid-template-columns:1fr;gap:15px}
+ #propertyForm .wide{grid-column:auto}
+ #propertyForm .actions{flex-wrap:wrap}
+ #propertyForm .actions button{flex:1}
+}
