@@ -74,11 +74,11 @@ app.get("/api/admin/properties",adminOnly,async(_req,res)=>{
 });
 app.post("/api/admin/properties",adminOnly,async(req,res)=>{
   const p=req.body||{};
-  if(!p.title||!p.location||!p.property_type||!p.land_size) return res.status(400).json({error:"Title, location, type and land size are required"});
+  if(!p.title||!p.location||!p.property_type) return res.status(400).json({error:"Title, location and property type are required"});
   try{
     const q=await db(`INSERT INTO properties(title,location,property_type,land_size,area_value,area_unit,price,price_unit,image_url,description,status,featured)
     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *`,
-    [p.title,p.location,p.property_type,p.land_size,p.area_value||null,p.area_unit||"sq.ft.",p.price||null,p.price_unit||"total",p.image_url||"",p.description||"",p.status||"draft",!!p.featured]);
+    [p.title,p.location,p.property_type,p.land_size||"",p.area_value||null,p.area_unit||"sq.ft.",p.price||null,p.price_unit||"total",p.image_url||"",p.description||"",p.status||"draft",!!p.featured]);
     res.status(201).json(q.rows[0]);
   }catch{res.status(503).json({error:"Could not save property"});}
 });
