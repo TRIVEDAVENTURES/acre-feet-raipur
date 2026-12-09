@@ -77,17 +77,17 @@ app.post("/api/admin/properties",adminOnly,async(req,res)=>{
   const p=req.body||{};
   if(!p.title||!p.location||!p.property_type) return res.status(400).json({error:"Title, location and property type are required"});
   try{
-    const q=await db(`INSERT INTO properties(title,location,property_type,land_size,area_value,area_unit,price,price_unit,image_url,description,status,featured)
-    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *`,
-    [p.title,p.location,p.property_type,p.land_size||"",p.area_value||null,p.area_unit||"sq.ft.",p.price||null,p.price_unit||"total",p.image_url||"",p.description||"",p.status||"draft",!!p.featured]);
+    const q=await db(`INSERT INTO properties(title,location,property_type,property_condition,media,land_size,area_value,area_unit,price,price_unit,image_url,description,status,featured)
+    VALUES($1,$2,$3,$4,$5::jsonb,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING *`,
+    [p.title,p.location,p.property_type,p.property_condition==="New"?"New":"Resale",JSON.stringify(Array.isArray(p.media)?p.media:[]),p.land_size||"",p.area_value||null,p.area_unit||"sq.ft.",p.price||null,p.price_unit||"total",p.image_url||"",p.description||"",p.status||"draft",!!p.featured]);
     res.status(201).json(q.rows[0]);
   }catch{res.status(503).json({error:"Could not save property"});}
 });
 app.put("/api/admin/properties/:id",adminOnly,async(req,res)=>{
   const p=req.body||{};
   try{
-    const q=await db(`UPDATE properties SET title=$1,location=$2,property_type=$3,land_size=$4,area_value=$5,area_unit=$6,price=$7,price_unit=$8,image_url=$9,description=$10,status=$11,featured=$12,updated_at=NOW() WHERE id=$13 RETURNING *`,
-    [p.title,p.location,p.property_type,p.land_size,p.area_value||null,p.area_unit||"sq.ft.",p.price||null,p.price_unit||"total",p.image_url||"",p.description||"",p.status||"draft",!!p.featured,req.params.id]);
+    const q=await db(`UPDATE properties SET title=$1,location=$2,property_type=$3,property_condition=$4,media=$5::jsonb,land_size=$6,area_value=$7,area_unit=$8,price=$9,price_unit=$10,image_url=$11,description=$12,status=$13,featured=$14,updated_at=NOW() WHERE id=$15 RETURNING *`,
+    [p.title,p.location,p.property_type,p.property_condition==="New"?"New":"Resale",JSON.stringify(Array.isArray(p.media)?p.media:[]),p.land_size||"",p.area_value||null,p.area_unit||"sq.ft.",p.price||null,p.price_unit||"total",p.image_url||"",p.description||"",p.status||"draft",!!p.featured,req.params.id]);
     if(!q.rowCount)return res.status(404).json({error:"Property not found"});res.json(q.rows[0]);
   }catch{res.status(503).json({error:"Could not update property"});}
 });
