@@ -3,7 +3,7 @@ import helmet from "helmet";
 import cors from "cors";
 import cookieSession from "cookie-session";
 import pg from "pg";
-import { timingSafeEqual } from "node:crypto";
+import { timingSafeEqual, createHash } from "node:crypto";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -47,6 +47,7 @@ app.post("/api/admin/login",(req,res)=>{
 });
 app.post("/api/admin/logout",(req,res)=>{req.session=null;res.json({ok:true});});
 app.get("/api/admin/me",adminOnly,(_req,res)=>res.json({authenticated:true}));
+app.post("/api/admin/media-signature",adminOnly,(req,res)=>{const {CLOUDINARY_CLOUD_NAME,CLOUDINARY_API_KEY,CLOUDINARY_API_SECRET}=process.env;if(!CLOUDINARY_CLOUD_NAME||!CLOUDINARY_API_KEY||!CLOUDINARY_API_SECRET)return res.status(503).json({error:"Cloudinary credentials are not configured on the API service."});const resource_type=req.body?.resource_type==="video"?"video":"image";const timestamp=Math.floor(Date.now()/1000),folder="acre-feet/properties";const signature=createHash("sha1").update("folder="+folder+"&timestamp="+timestamp+CLOUDINARY_API_SECRET).digest("hex");res.json({cloud_name:CLOUDINARY_CLOUD_NAME,api_key:CLOUDINARY_API_KEY,timestamp,folder,signature,resource_type});});
 
 app.get("/api/properties",async(req,res)=>{
   try {
@@ -61,7 +62,7 @@ app.get("/api/properties",async(req,res)=>{
     if(req.query.areaUnit){values.push(String(req.query.areaUnit));where.push("area_unit = $"+values.length);}
     const sorts={newest:"created_at DESC",price_asc:"price ASC NULLS LAST",price_desc:"price DESC NULLS LAST",area_desc:"area_value DESC NULLS LAST"};
     const order=sorts[req.query.sort]||"featured DESC,created_at DESC";
-    const result=await db("SELECT id,title,location,property_type,land_size,area_value,area_unit,price,price_unit,image_url,description,featured FROM properties WHERE "+where.join(" AND ")+" ORDER BY "+order+" LIMIT 60",values);
+    const result=await db("SELECT id,title,location,property_type,property_condition,media,land_size,area_value,area_unit,price,price_unit,image_url,description,featured FROM properties WHERE "+where.join(" AND ")+" ORDER BY "+order+" LIMIT 60",values);
     res.json(result.rows);
   } catch {res.status(503).json({error:"Listings are temporarily unavailable"});}
 });
@@ -137,6 +138,7 @@ app.patch("/api/admin/owner-submissions/:id",adminOnly,async(req,res)=>{
 });
 
 // CRM fields are added safely to the existing enquiry records (no lead data is replaced).
+async function ensurePropertyMediaSchema(){await db("ALTER TABLE properties ADD COLUMN IF NOT EXISTS property_condition TEXT NOT NULL DEFAULT 'Resale'");await db("ALTER TABLE properties ADD COLUMN IF NOT EXISTS media JSONB NOT NULL DEFAULT '[]'::jsonb");}
 async function ensureCrmSchema(){
   await db(`ALTER TABLE enquiries
     ADD COLUMN IF NOT EXISTS assigned_to TEXT NOT NULL DEFAULT '',
@@ -197,7 +199,7 @@ app.patch("/api/admin/crm/leads/:id",adminOnly,async(req,res)=>{
     res.json(q.rows[0]);
   }catch{res.status(503).json({error:"Could not update lead"});}
 });
-ensureCrmSchema().then(()=>app.listen(port,()=>console.log("ACRE & FEET API listening on",port))).catch(err=>{
+ensurePropertyMediaSchema().then(()=>ensureCrmSchema()).then(()=>app.listen(port,()=>console.log("ACRE & FEET API listening on",port))).catch(err=>{
   console.error("CRM schema setup failed:",err.message);
   app.listen(port,()=>console.log("ACRE & FEET API listening; CRM schema setup needs attention"));
 });
