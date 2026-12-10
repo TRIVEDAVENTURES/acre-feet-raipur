@@ -423,3 +423,12 @@ body{background:var(--af-bg)!important;color:var(--af-ink)!important;font-family
  .listing-grid{grid-template-columns:1fr!important}
  .footer{padding-bottom:95px!important}
 }
+
+/* OFFICIAL ACRE & FEET LOGO — balanced desktop, mobile and footer sizing */
+.brand-logo{display:flex!important;align-items:center!important;gap:0!important;min-width:0!important}
+.brand-logo img{display:block;width:66px;height:66px;object-fit:contain;flex:0 0 auto;border-radius:50%;filter:drop-shadow(0 3px 8px rgba(6,78,59,.14))}
+.header-in .brand-logo{margin-right:22px}
+.footer-brand.brand-logo img{width:104px;height:104px;box-shadow:0 8px 26px rgba(0,0,0,.22)}
+.footer-main{align-items:center!important}
+@media(max-width:800px){.header-in{height:70px!important}.header-in .brand-logo{margin-right:8px}.header-in .brand-logo img{width:54px;height:54px}}
+@media(max-width:600px){.header-in .brand-logo img{width:48px;height:48px}.footer-brand.brand-logo img{width:88px;height:88px}}
