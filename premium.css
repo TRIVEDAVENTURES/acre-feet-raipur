@@ -432,3 +432,11 @@ body{background:var(--af-bg)!important;color:var(--af-ink)!important;font-family
 .footer-main{align-items:center!important}
 @media(max-width:800px){.header-in{height:70px!important}.header-in .brand-logo{margin-right:8px}.header-in .brand-logo img{width:54px;height:54px}}
 @media(max-width:600px){.header-in .brand-logo img{width:48px;height:48px}.footer-brand.brand-logo img{width:88px;height:88px}}
+
+/* LOGO SIZE REFINEMENT — larger, more visible brand presence */
+.header-in{min-height:110px!important;height:110px!important}
+.header-in .brand-logo{margin-right:28px!important}
+.header-in .brand-logo img{width:100px!important;height:100px!important;max-width:none!important;object-fit:contain!important}
+.footer-brand.brand-logo img{width:130px!important;height:130px!important;max-width:none!important;object-fit:contain!important}
+@media(max-width:800px){.header-in{min-height:86px!important;height:86px!important}.header-in .brand-logo{margin-right:12px!important}.header-in .brand-logo img{width:74px!important;height:74px!important}}
+@media(max-width:600px){.header-in{min-height:82px!important;height:82px!important}.header-in .brand-logo img{width:68px!important;height:68px!important}.footer-brand.brand-logo img{width:112px!important;height:112px!important}}
