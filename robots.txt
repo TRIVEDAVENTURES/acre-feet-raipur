@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://acre-feet-raipur.onrender.com/sitemap.xml

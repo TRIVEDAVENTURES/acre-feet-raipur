@@ -516,3 +516,14 @@ body{background:var(--af-bg)!important;color:var(--af-ink)!important;font-family
  .mobile-dock{padding-bottom:env(safe-area-inset-bottom)!important;min-height:64px!important}
  .mobile-dock a{font-size:10px!important}
 }
+
+
+/* ACRE & FEET — conversion and trust refinements */
+.faq-section{background:#fff}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faq-grid details{border:1px solid var(--line);background:#fff;padding:18px 20px}
+.faq-grid summary{cursor:pointer;color:var(--forest);font-weight:800;font-size:13px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq-grid summary:after{content:"+";color:#047857;font-size:18px;line-height:1}
+.faq-grid details[open] summary:after{content:"−"}
+.faq-grid details p{margin:12px 0 0;color:#647268;font-size:12px;line-height:1.8}
+@media(max-width:700px){.faq-grid{grid-template-columns:1fr}.faq-grid details{padding:15px}}
