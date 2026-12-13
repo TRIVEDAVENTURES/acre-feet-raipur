@@ -593,3 +593,28 @@ a,button{transition:background-color .18s ease,color .18s ease,border-color .18s
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Owner submission: visible, guided and mobile-friendly */
+.owner-zone{scroll-margin-top:82px}
+.owner-copy h2{max-width:560px}
+.owner-copy ul{padding-left:19px}
+.owner-copy li{margin:9px 0;color:#e8f0f6;font-size:13px}
+.owner-copy>a{display:inline-flex;margin-top:12px;padding:12px 16px;border:1px solid #ffffff55;border-radius:7px;font-size:11px;font-weight:800}
+.form-tabs .form-tab{font-weight:800}
+.form-title b{font-size:21px;color:#123b62}
+.form-title small{display:block;margin-top:5px;color:#6a7e91;font-size:11px}
+.field-grid label{display:flex;flex-direction:column;gap:6px}
+.field-grid label>small{font-size:10px;color:#73869a;line-height:1.45}
+.owner-review-note{font-size:11px;line-height:1.6;color:#64788c;background:#f2f6f9;border-left:3px solid #f4bf24;padding:10px 12px;border-radius:4px}
+.owner-zone .form-submit{width:100%;min-height:50px}
+.mast-cta{white-space:nowrap}
+@media(max-width:700px){
+ .owner-zone .owner-layout{gap:24px}
+ .owner-copy h2{font-size:38px}
+ .owner-zone .form-card{padding:17px}
+ .owner-zone .form-tabs{display:grid;grid-template-columns:1fr 1fr}
+ .owner-zone .form-tab{font-size:10px;padding:12px 6px}
+ .owner-review-note{font-size:10px}
+ .mast-cta{padding:11px 10px;font-size:9px}
+}
