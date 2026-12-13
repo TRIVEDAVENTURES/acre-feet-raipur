@@ -442,3 +442,66 @@ main{display:flex;flex-direction:column}
  .listing-grid{grid-template-columns:1fr}
  .masthead nav{gap:16px}
 }
+
+
+/* ACRE & FEET brand refresh — three focused business segments */
+:root{--ink:#102b4d;--forest:#123b62;--lime:#f4bf24;--paper:#fff}
+.brand-lockup{display:flex;align-items:center;gap:9px;min-width:190px}
+.af-symbol{width:47px;height:42px;flex:0 0 auto}
+.brand-type{display:flex;flex-direction:column;line-height:1}
+.brand-type b{font-size:23px;letter-spacing:-1.3px;color:#102b4d;font-weight:900;white-space:nowrap}
+.brand-type i{font-style:normal;color:#e7ad13}
+.brand-type small{font-size:7px;letter-spacing:1.35px;color:#50647a;font-weight:800;margin-top:4px;white-space:nowrap}
+.opening{min-height:590px}
+.opening-photo{inset:0 0 0 26%;background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2200&q=90');background-position:center}
+.opening-shade{background:linear-gradient(90deg,#0c2e50 0%,rgba(12,46,80,.96) 27%,rgba(12,46,80,.74) 48%,rgba(12,46,80,.12) 100%),linear-gradient(0deg,rgba(8,33,58,.42),transparent 50%)}
+.opening-inner{min-height:540px}
+.opening h1{font-size:clamp(54px,7vw,88px);line-height:.96;letter-spacing:-.065em}
+.opening h1 em{font-style:normal;color:#f4bf24;font-weight:900}
+.opening-copy>p{max-width:590px;font-size:16px;line-height:1.7}
+.segment-rail{order:3;padding:25px 0 32px;background:#f3f7fa;border-bottom:1px solid #e4ebf1}
+.segment-rail>.wide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.segment-card{position:relative;display:flex;flex-direction:column;min-height:285px;padding:24px;border-radius:12px;overflow:hidden;color:#fff;box-shadow:0 9px 25px #0b2c4b18}
+.resale-segment{background:linear-gradient(135deg,#123b62,#1b6395)}
+.commercial-segment{background:linear-gradient(135deg,#102b4d,#24537b)}
+.agriculture-segment{background:linear-gradient(135deg,#123d3b,#26715c)}
+.segment-number{font-size:9px;letter-spacing:1.6px;font-weight:800;color:#f8d56c}
+.segment-icon{position:absolute;right:20px;top:16px;font-size:48px;color:#ffffff50}
+.segment-card h2{font-size:27px;line-height:1.05;letter-spacing:-.8px;margin:26px 0 10px}
+.segment-card h2 em{font-style:normal;color:#ffd34c}
+.segment-card p{font-size:12px;line-height:1.65;color:#e6eff6;max-width:340px;margin:0 0 20px}
+.segment-link{margin-top:auto;font-size:9px;letter-spacing:1px;color:#ffdc65}
+.inventory{padding-top:45px}
+.inventory-heading h2{font-size:clamp(32px,4vw,46px)}
+.inventory-heading h2 em{font-style:normal}
+.listing-card{background:#fff}
+.listing-card>img{object-fit:cover}
+.owner-copy h2{font-size:clamp(38px,5vw,56px)}
+@media(max-width:900px){
+ .masthead>.wide{gap:12px}.brand-lockup{min-width:0}.brand-type b{font-size:19px}.af-symbol{width:40px}
+ .masthead nav{gap:12px}.masthead nav a{font-size:10px}
+ .segment-rail>.wide{grid-template-columns:1fr 1fr}
+ .segment-card:last-child{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .masthead>.wide{gap:8px}.brand-lockup{gap:6px}.af-symbol{width:34px;height:34px}.brand-type b{font-size:17px}.brand-type small{font-size:5.5px;letter-spacing:1px}
+ .masthead nav{top:66px}
+ .opening{min-height:0}.opening-photo{inset:0;opacity:.55;background-position:60% center}
+ .opening-shade{background:linear-gradient(90deg,#0b2c4cf5,#0b2c4cce 70%,#0b2c4c70),linear-gradient(0deg,#0b2c4c 0%,transparent 50%)}
+ .opening-inner{min-height:0;padding:48px 0 65px}
+ .opening h1{font-size:clamp(42px,11vw,60px);margin:18px 0}
+ .opening-copy>p{font-size:13px}
+ .segment-rail{padding:15px 0 22px}
+ .segment-rail>.wide{grid-template-columns:1fr;gap:11px}
+ .segment-card,.segment-card:last-child{grid-column:auto;min-height:220px;padding:19px}
+ .segment-card h2{font-size:24px;margin:19px 0 8px}
+ .segment-card p{font-size:12px;max-width:100%;margin-bottom:14px}
+ .segment-icon{font-size:38px}
+ .inventory{padding:30px 0 40px}
+ .inventory-heading h2{font-size:32px}
+ .listing-filters{grid-template-columns:1fr 1fr}
+ .owner-zone{padding:42px 0}
+ .field-grid{grid-template-columns:1fr}
+ .field-grid label.full{grid-column:auto}
+}
+@media(max-width:370px){.brand-type b{font-size:15px}.brand-type small{font-size:5px}}
