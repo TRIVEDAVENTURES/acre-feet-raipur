@@ -100,8 +100,8 @@ app.get("/api/admin/enquiries",adminOnly,async(_req,res)=>{
   catch{res.status(503).json({error:"Database unavailable"});}
 });
 app.post("/api/enquiries",async(req,res)=>{
-  const p=req.body||{}, name=String(p.name||"").trim(), phone=String(p.phone||"").replace(/\\D/g,"").slice(-10);
-  if(!name||!/^[6-9]\\d{9}$/.test(phone))return res.status(400).json({error:"A valid name and 10-digit mobile number are required"});
+  const p=req.body||{}, name=String(p.name||"").trim(), phone=String(p.phone||"").replace(/\D/g,"").slice(-10);
+  if(!name||!/^[6-9]\d{9}$/.test(phone))return res.status(400).json({error:"A valid name and 10-digit mobile number are required"});
   if(name.length>120||String(p.requirement||"").length>5000)return res.status(400).json({error:"Submitted details are too long"});
   const budget=String(p.budget||"").slice(0,120), preferred_location=String(p.preferred_location||p.location||"").slice(0,200);
   const lead_type=String(p.lead_type||"buyer").slice(0,30), source=String(p.source||"website").slice(0,100), campaign=String(p.campaign||"").slice(0,160);
@@ -124,9 +124,9 @@ app.use(express.static("."));
 app.get("/admin",(req,res)=>res.sendFile(process.cwd()+"/admin.html"));
 
 app.post("/api/owner-submissions",async(req,res)=>{
-  const p=req.body||{}, phone=String(p.phone||"").replace(/\\D/g,"").slice(-10);
+  const p=req.body||{}, phone=String(p.phone||"").replace(/\D/g,"").slice(-10);
   const requiredFields=["name","location","property_category","area_size","expected_rate"];
-  if(requiredFields.some(k=>!String(p[k]||"").trim())||! /^[6-9]\\d{9}$/.test(phone)) return res.status(400).json({error:"Please provide all required details and a valid 10-digit mobile number"});
+  if(requiredFields.some(k=>!String(p[k]||"").trim())||! /^[6-9]\d{9}$/.test(phone)) return res.status(400).json({error:"Please provide all required details and a valid 10-digit mobile number"});
   if(String(p.name).length>120||String(p.location).length>200||String(p.media_links||"").length>4000||String(p.property_details||"").length>5000) return res.status(400).json({error:"Some submitted details are too long"});
   try{
     const q=await db(`INSERT INTO owner_submissions(name,phone,location,property_category,area_size,expected_rate,map_link,media_links,property_details,source,lead_score)
