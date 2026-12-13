@@ -198,7 +198,7 @@ app.get("/api/admin/crm/summary",adminOnly,async(_req,res)=>{
 });
 app.get("/api/admin/crm/tasks",adminOnly,async(_req,res)=>{
   try{
-    const q=await db(`SELECT id,name,phone,requirement,status,assigned_to,follow_up_at,site_visit_at,deal_stage,budget,preferred_location,notes,created_at
+    const q=await db(`SELECT id,name,phone,requirement,status,assigned_to,follow_up_at,site_visit_at,deal_stage,budget,preferred_location,notes,created_at,lead_type,source,campaign,land_size,purpose,fund_status,timeline,lead_score
       FROM enquiries WHERE status<>'closed' ORDER BY
       CASE WHEN follow_up_at<CURRENT_TIMESTAMP THEN 0 WHEN site_visit_at>=CURRENT_TIMESTAMP THEN 1 ELSE 2 END,
       COALESCE(follow_up_at,site_visit_at,created_at) ASC LIMIT 250`);
