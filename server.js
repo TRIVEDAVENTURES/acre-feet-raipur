@@ -100,10 +100,19 @@ app.get("/api/admin/enquiries",adminOnly,async(_req,res)=>{
   catch{res.status(503).json({error:"Database unavailable"});}
 });
 app.post("/api/enquiries",async(req,res)=>{
-  const {name,phone,email="",requirement="",property_id=null}=req.body||{};
-  if(!name||!phone)return res.status(400).json({error:"Name and phone are required"});
-  try{const q=await db("INSERT INTO enquiries(name,phone,email,requirement,property_id) VALUES($1,$2,$3,$4,$5) RETURNING id",[name,phone,email,requirement,property_id]);res.status(201).json({ok:true,id:q.rows[0].id});}
-  catch{res.status(503).json({error:"Enquiry could not be saved"});}
+  const p=req.body||{}, name=String(p.name||"").trim(), phone=String(p.phone||"").replace(/\\D/g,"").slice(-10);
+  if(!name||!/^[6-9]\\d{9}$/.test(phone))return res.status(400).json({error:"A valid name and 10-digit mobile number are required"});
+  if(name.length>120||String(p.requirement||"").length>5000)return res.status(400).json({error:"Submitted details are too long"});
+  const budget=String(p.budget||"").slice(0,120), preferred_location=String(p.preferred_location||p.location||"").slice(0,200);
+  const lead_type=String(p.lead_type||"buyer").slice(0,30), source=String(p.source||"website").slice(0,100), campaign=String(p.campaign||"").slice(0,160);
+  const land_size=String(p.land_size||"").slice(0,120), purpose=String(p.purpose||"").slice(0,160), fund_status=String(p.fund_status||"").slice(0,100), timeline=String(p.timeline||"").slice(0,100);
+  const score=(fund_status.toLowerCase().includes("ready")?30:0)+(timeline.toLowerCase().includes("immediately")||timeline.toLowerCase().includes("within 1 month")?25:0)+(budget?15:0)+(preferred_location?15:0)+(land_size?10:0)+(purpose?5:0);
+  try{
+    const q=await db(`INSERT INTO enquiries(name,phone,email,requirement,property_id,budget,preferred_location,lead_type,source,campaign,land_size,purpose,fund_status,timeline,lead_score)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id,lead_score`,
+      [name,phone,String(p.email||""),String(p.requirement||""),p.property_id||null,budget,preferred_location,lead_type,source,campaign,land_size,purpose,fund_status,timeline,score]);
+    res.status(201).json({ok:true,id:q.rows[0].id,lead_score:q.rows[0].lead_score});
+  }catch{res.status(503).json({error:"Enquiry could not be saved"});}
 });
 app.patch("/api/admin/enquiries/:id",adminOnly,async(req,res)=>{
   if(!["new","contacted","closed"].includes(req.body?.status))return res.status(400).json({error:"Invalid status"});
@@ -115,15 +124,15 @@ app.use(express.static("."));
 app.get("/admin",(req,res)=>res.sendFile(process.cwd()+"/admin.html"));
 
 app.post("/api/owner-submissions",async(req,res)=>{
-  const p=req.body||{};
-  const requiredFields=["name","phone","location","property_category","area_size","expected_rate"];
-  if(requiredFields.some(k=>!String(p[k]||"").trim())) return res.status(400).json({error:"Please complete all required property details"});
-  if(String(p.name).length>120||String(p.phone).length>30||String(p.location).length>200||String(p.media_links||"").length>4000||String(p.property_details||"").length>5000) return res.status(400).json({error:"Some submitted details are too long"});
+  const p=req.body||{}, phone=String(p.phone||"").replace(/\\D/g,"").slice(-10);
+  const requiredFields=["name","location","property_category","area_size","expected_rate"];
+  if(requiredFields.some(k=>!String(p[k]||"").trim())||! /^[6-9]\\d{9}$/.test(phone)) return res.status(400).json({error:"Please provide all required details and a valid 10-digit mobile number"});
+  if(String(p.name).length>120||String(p.location).length>200||String(p.media_links||"").length>4000||String(p.property_details||"").length>5000) return res.status(400).json({error:"Some submitted details are too long"});
   try{
-    const q=await db(`INSERT INTO owner_submissions(name,phone,location,property_category,area_size,expected_rate,map_link,media_links,property_details)
-    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
-    [p.name.trim(),p.phone.trim(),p.location.trim(),p.property_category.trim(),p.area_size.trim(),p.expected_rate.trim(),p.map_link||"",p.media_links||"",p.property_details||""]);
-    res.status(201).json({ok:true,id:q.rows[0].id});
+    const q=await db(`INSERT INTO owner_submissions(name,phone,location,property_category,area_size,expected_rate,map_link,media_links,property_details,source,lead_score)
+    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id,lead_score`,
+    [String(p.name).trim(),phone,String(p.location).trim(),String(p.property_category).trim(),String(p.area_size).trim(),String(p.expected_rate).trim(),p.map_link||"",p.media_links||"",p.property_details||"",String(p.source||"website").slice(0,100),15+(p.map_link?5:0)+(p.media_links?5:0)]);
+    res.status(201).json({ok:true,id:q.rows[0].id,lead_score:q.rows[0].lead_score});
   }catch{res.status(503).json({error:"Property submission could not be saved"});}
 });
 app.get("/api/admin/owner-submissions",adminOnly,async(_req,res)=>{
@@ -131,9 +140,14 @@ app.get("/api/admin/owner-submissions",adminOnly,async(_req,res)=>{
   catch{res.status(503).json({error:"Could not load owner submissions"});}
 });
 app.patch("/api/admin/owner-submissions/:id",adminOnly,async(req,res)=>{
-  const {status,admin_notes=""}=req.body||{};
-  if(!["pending","reviewing","approved","rejected"].includes(status)) return res.status(400).json({error:"Invalid review status"});
-  try{const q=await db("UPDATE owner_submissions SET status=$1,admin_notes=$2,updated_at=NOW() WHERE id=$3 RETURNING *",[status,String(admin_notes).slice(0,3000),req.params.id]);if(!q.rowCount)return res.status(404).json({error:"Submission not found"});res.json(q.rows[0]);}
+  const p=req.body||{}, allowed=["pending","reviewing","approved","rejected"];
+  if(p.status!==undefined&&!allowed.includes(p.status))return res.status(400).json({error:"Invalid review status"});
+  if(p.deal_stage!==undefined&&!["new","contacted","qualified","site_visit","negotiation","booked","lost"].includes(p.deal_stage))return res.status(400).json({error:"Invalid sales stage"});
+  if(p.follow_up_at!==undefined&&p.follow_up_at!==null&&p.follow_up_at!==""&&!Number.isFinite(Date.parse(p.follow_up_at)))return res.status(400).json({error:"Invalid follow-up date"});
+  const fields={status:"status",admin_notes:"admin_notes",assigned_to:"assigned_to",follow_up_at:"follow_up_at",deal_stage:"deal_stage"};
+  const sets=[],values=[];for(const [key,col] of Object.entries(fields)){if(Object.prototype.hasOwnProperty.call(p,key)){values.push(key==="follow_up_at"&&p[key]===""?null:p[key]);sets.push(col+"=$"+values.length);}}
+  if(!sets.length)return res.status(400).json({error:"No owner lead fields supplied"});
+  try{values.push(req.params.id);const q=await db("UPDATE owner_submissions SET "+sets.join(",")+",updated_at=NOW() WHERE id=$"+values.length+" RETURNING *",values);if(!q.rowCount)return res.status(404).json({error:"Submission not found"});res.json(q.rows[0]);}
   catch{res.status(503).json({error:"Could not update submission"});}
 });
 
@@ -147,9 +161,24 @@ async function ensureCrmSchema(){
     ADD COLUMN IF NOT EXISTS deal_stage TEXT NOT NULL DEFAULT 'new',
     ADD COLUMN IF NOT EXISTS budget TEXT NOT NULL DEFAULT '',
     ADD COLUMN IF NOT EXISTS preferred_location TEXT NOT NULL DEFAULT '',
-    ADD COLUMN IF NOT EXISTS notes TEXT NOT NULL DEFAULT ''`);
+    ADD COLUMN IF NOT EXISTS notes TEXT NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS lead_type TEXT NOT NULL DEFAULT 'buyer',
+    ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'website',
+    ADD COLUMN IF NOT EXISTS campaign TEXT NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS land_size TEXT NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS purpose TEXT NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS fund_status TEXT NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS timeline TEXT NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS lead_score INTEGER NOT NULL DEFAULT 0`);
+  await db(`ALTER TABLE owner_submissions
+    ADD COLUMN IF NOT EXISTS assigned_to TEXT NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS follow_up_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS deal_stage TEXT NOT NULL DEFAULT 'new',
+    ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'website',
+    ADD COLUMN IF NOT EXISTS lead_score INTEGER NOT NULL DEFAULT 0`);
   await db("CREATE INDEX IF NOT EXISTS enquiries_follow_up_idx ON enquiries(follow_up_at)");
   await db("CREATE INDEX IF NOT EXISTS enquiries_site_visit_idx ON enquiries(site_visit_at)");
+  await db("CREATE INDEX IF NOT EXISTS owner_submissions_follow_up_idx ON owner_submissions(follow_up_at)");
 }
 app.get("/api/admin/crm/summary",adminOnly,async(_req,res)=>{
   try{
