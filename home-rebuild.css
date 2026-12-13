@@ -43,3 +43,70 @@
 .land-feature-stamp strong em{font-family:var(--serif);font-weight:500;color:#d1f36a}
 .land-feature-bottom{border-top:1px solid #ffffff55;padding-top:18px;color:#d1f36a}
 @media(max-width:700px){.land-feature,.land-feature-inner{min-height:650px}.land-feature-inner{padding-top:24px;padding-bottom:20px}.land-feature-meta{font-size:7px}.land-feature-meta span:last-child{display:none}.land-feature-main{grid-template-columns:1fr;gap:35px;padding:55px 0}.land-feature-copy h2{font-size:clamp(54px,13vw,78px)}.land-feature-copy p{font-size:12px}.land-feature-stamp{width:155px;justify-self:end;margin-right:18px}.land-feature-stamp strong{font-size:21px;margin:9px 0}.land-feature-stamp>span,.land-feature-stamp>i{font-size:5px}.land-feature-bottom{display:grid;grid-template-columns:1fr;gap:8px;font-size:7px}}
+
+/* ACRE & FEET marketplace theme — clean, search-first property discovery */
+:root{--ink:#17243a;--forest:#173d68;--lime:#ffca4b;--paper:#f4f7fb;--line:#dce4ee;--muted:#65758a;--serif:Georgia,serif}
+body{background:#f4f7fb;color:#17243a;font-family:'DM Sans',Arial,sans-serif}
+.topline{background:#122b49;color:#dce8f5}.topline a{color:#ffd36a}
+.masthead{height:76px;background:#fff;border-bottom:1px solid #e4eaf1;box-shadow:0 2px 12px #18365a0a}
+.brandmark img{height:53px}.masthead nav a{color:#253b55;font-size:10px;font-weight:700;letter-spacing:.04em}
+.mast-cta{background:#1e5a96;border-radius:5px;color:#fff;padding:14px 20px}
+.opening{min-height:620px;background:#eaf2fb;color:#17243a}
+.opening-photo{inset:0 0 0 42%;background-position:center;background-image:linear-gradient(90deg,#eaf2fb 0%,#eaf2fb44 24%,transparent 55%),url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=2200&q=90');opacity:1}
+.opening-shade{background:linear-gradient(90deg,#eaf2fb 0%,#eaf2fbf5 33%,#eaf2fb99 56%,#eaf2fb08 100%),linear-gradient(0deg,#dce9f6 0%,transparent 20%)}
+.opening-inner{min-height:570px;grid-template-columns:1fr 105px;padding:70px 0}
+.overline,.eyebrow{color:#27649b;font-weight:800}
+.opening h1{font-size:clamp(55px,6.6vw,88px);color:#152b46;letter-spacing:-.075em;line-height:.96}
+.opening h1 em{color:#2167a3}
+.opening-copy>p{color:#52677f;font-size:14px;max-width:560px}
+.lime-button{background:#ffca4b;color:#152b46;border-radius:5px;padding:17px 23px}
+.light-link{color:#1f5f99;font-weight:800}
+.opening-note{border-color:#a9bfd5;color:#52677f}
+.vertical-index{border-color:#9fb4c9;color:#385b7c}.vertical-index b{color:#236aa6}
+.opening-foot{border-color:#b6c9db;color:#536d87}
+.ticker{background:#fff;border-top:1px solid #e2eaf2;border-bottom:1px solid #e2eaf2;padding:17px 0}
+.ticker .wide{color:#31516f}.ticker i{color:#e1a927}
+.land-feature{display:none}
+.manifesto{padding:76px 0;background:#f4f7fb}
+.manifesto-head h2,.inventory-heading h2,.finder-intro h2,.locality h2,.method-heading h2,.owner-copy h2,.faq h2{color:#172d48}
+.desk-industrial{border-radius:10px}.desk-agri,.desk-resale{border-radius:10px;overflow:hidden}
+.desk-industrial:after{background:linear-gradient(180deg,#102c49a8 0%,#102c4950 35%,#102c49f2 100%)}
+.desk-industrial .desk-kicker,.desk-industrial-top span:last-child{color:#ffda7b}
+.desk-arrow{background:#ffca4b;color:#172d48;border-radius:4px}
+.desk-agri{background:#e8f0f8}.desk-agri h3 em{color:#27649b}
+.desk-resale{background:#fff;border:1px solid #e0e8f0;border-radius:10px}
+.desk-kicker{color:#27649b}
+.finder-band{background:#e8f0f8;padding:76px 0}
+.finder-box{background:#fff;border:1px solid #dce5ef;border-radius:12px;box-shadow:0 16px 40px #1a426414;padding:30px}
+.finder-head{color:#1c4269}
+.tabs{border-bottom:1px solid #e3eaf2}.tab{color:#62768c}.tab.active{color:#1d65a0;border-color:#1d65a0}
+.finder-box label,.listing-filters label{color:#526981}
+.finder-box select,.listing-filters input,.listing-filters select,.form-card input,.form-card select,.form-card textarea{border:1px solid #d5e0eb;border-radius:5px;background:#fff;color:#1a2e45}
+.search-submit{background:#1f65a0;color:#fff;border-radius:5px}
+.inventory{background:#fff;padding:82px 0}
+.inventory-heading>p{color:#60748a}
+.listing-filters{background:#f4f7fb;border:1px solid #e1e8f0;border-radius:9px;padding:16px}
+.listing-filters button{background:#1f65a0;color:#fff;border-radius:5px}.listing-filters .filter-clear{background:#e4ebf3;color:#31516f}
+.listing-card{border-radius:9px!important;border:1px solid #e1e8f0!important;box-shadow:0 5px 20px #1c42630d!important}
+.listing-card>img,.listing-placeholder{height:220px}
+.listing-body h3{color:#1c3552}.listing-price{color:#1e65a0!important}
+.locality{background:#edf3f8}.locality-map{border-radius:12px;background-color:#e1ebf4;border-color:#cfdae6}
+.locality-map button{border-radius:5px;box-shadow:0 5px 18px #173b5c18}
+.map-core{background:#1d5e96;color:#ffcf59}
+.method{background:#fff}.method-steps article{background:#f2f6fa;border-color:#2b6fa7;border-radius:7px}
+.method-steps article>b{color:#d49b20}
+.owner-zone{background:#173b60}.owner-copy .eyebrow{color:#ffcf59}.owner-copy h2 em{color:#ffcf59}
+.form-card{border-radius:10px;overflow:hidden;box-shadow:0 12px 32px #0c294033}
+.form-tab.active{box-shadow:inset 0 -3px #246aa4;color:#1d5d92}
+.form-submit{background:#1f65a0;color:#fff;border-radius:5px}
+.faq{background:#f7f9fc}.last-call{background:#ffcf59}.last-call h2{color:#172d48}.last-call h2 em{color:#1d5d92}.last-call>a{background:#173b60;border-radius:5px}
+.site-footer{background:#102b49}
+.float-wa{background:#ffcf59;color:#172d48;border-radius:28px;box-shadow:0 6px 20px #102b4930}
+@media(max-width:700px){
+ .opening{min-height:0;background:#eaf2fb}.opening-photo{inset:0;opacity:.34;background-position:60% center}.opening-shade{background:linear-gradient(90deg,#eaf2fbf7,#eaf2fbd9 62%,#eaf2fb80),linear-gradient(0deg,#eaf2fb,transparent 50%)}
+ .opening-inner{padding:62px 0 48px}.opening h1{font-size:clamp(49px,12vw,70px)}.opening-copy>p{color:#52677f}
+ .opening-note{border-color:#a9bfd5;color:#52677f}
+ .finder-box{border-radius:9px;padding:20px;box-shadow:0 9px 24px #1a426414}
+ .desk-industrial,.desk-agri,.desk-resale{border-radius:8px}
+ .inventory{padding:65px 0}
+}
