@@ -683,3 +683,37 @@ a,button{transition:background-color .18s ease,color .18s ease,border-color .18s
  .smart-live-summary{padding:13px 12px 13px 46px!important}
 }
 @media(prefers-reduced-motion:reduce){.smart-segment,.smart-form select{transition:none!important}}
+
+
+/* ACRE & FEET — cinematic motion layer (lightweight, mobile-safe) */
+.opening{position:relative;isolation:isolate;overflow:hidden}
+.opening-photo{transform:scale(1.035);animation:af-hero-drift 24s ease-in-out infinite alternate;will-change:transform}
+.opening:after{content:"";position:absolute;z-index:-0;pointer-events:none;right:7%;top:13%;width:clamp(130px,22vw,300px);aspect-ratio:1;border:1px solid #f4bf2450;border-radius:50%;box-shadow:0 0 0 22px #f4bf2409,0 0 0 46px #f4bf2406;animation:af-orbit 22s linear infinite}
+.opening-inner{position:relative;z-index:1}
+.opening .overline{animation:af-rise .8s both}
+.opening h1{animation:af-rise .9s .1s both}
+.opening-copy>p{animation:af-rise .9s .22s both}
+.opening-actions{animation:af-rise .9s .34s both}
+.segment-card{transform:translateZ(0);transition:transform .35s cubic-bezier(.2,.75,.25,1),box-shadow .35s,border-color .35s}
+.segment-card:hover{transform:translateY(-8px) scale(1.012)}
+.segment-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff14 45%,transparent 68%);transform:translateX(-120%);transition:transform .65s;pointer-events:none}
+.segment-card:hover:before{transform:translateX(120%)}
+.smart-segment{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease}
+.smart-segment:hover{transform:translateY(-3px);box-shadow:0 9px 20px #102b4d14}
+.finder-box{animation:af-card-in .8s .15s both}
+.smart-live-summary{transition:transform .25s,box-shadow .25s}
+.smart-live-summary:hover{transform:translateY(-2px);box-shadow:0 9px 22px #b18b1c1c}
+.listing-card{overflow:hidden}
+.listing-card>img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .5s}
+.listing-card:hover>img{transform:scale(1.045);filter:saturate(1.08)}
+.trust-card,.method-steps article{transition:transform .35s ease,box-shadow .35s ease}
+.method-steps article:hover{transform:translateY(-5px);box-shadow:0 13px 30px #102b4d16}
+.af-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.af-reveal.af-visible{opacity:1;transform:translateY(0)}
+.af-reveal-delay-1{transition-delay:.08s}.af-reveal-delay-2{transition-delay:.16s}.af-reveal-delay-3{transition-delay:.24s}
+@keyframes af-hero-drift{from{transform:scale(1.035) translate3d(-.5%,0,0)}to{transform:scale(1.09) translate3d(.8%,-.4%,0)}}
+@keyframes af-orbit{to{transform:rotate(360deg)}}
+@keyframes af-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes af-card-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.opening-photo{animation-duration:32s}.opening:after{right:-35px;top:10%;width:150px}.segment-card:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.opening-photo,.opening:after,.opening .overline,.opening h1,.opening-copy>p,.opening-actions,.finder-box{animation:none!important}.af-reveal{opacity:1;transform:none;transition:none}.segment-card:before{display:none}}
