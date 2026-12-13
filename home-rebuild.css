@@ -271,3 +271,138 @@ body{background:#f5f7fa;color:#18344f}
 @media(max-width:900px){.finder-box{grid-template-columns:1fr;gap:12px}.finder-head,.finder-box .tabs,.finder-box form{grid-column:1;grid-row:auto}.finder-box form{grid-template-columns:1fr 1fr}.search-fields{display:grid;grid-template-columns:1fr 1fr}.search-submit{grid-column:1/-1}.desk-layout{grid-template-columns:1fr 1fr}.desk-industrial{grid-column:1/-1;min-height:340px}}
 @media(max-width:700px){.masthead{height:66px}.masthead nav{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;padding:18px 4%;box-shadow:0 12px 20px #173b5c18;flex-direction:column;gap:18px}.masthead nav.open{display:flex}.menu-btn{display:block;margin-left:auto;color:#1d4d75}.mast-cta{display:none}.opening{min-height:0}.opening-photo{inset:0;opacity:.35;background-position:58% center}.opening-shade{background:linear-gradient(90deg,#102f4af7,#102f4ae8 62%,#102f4a88),linear-gradient(0deg,#102f4a,transparent 48%)}.opening-inner{min-height:0;padding:52px 0 62px;display:block}.opening h1{font-size:clamp(46px,11vw,70px)}.opening-copy>p{font-size:12px}.opening-note{margin-top:30px}.vertical-index{display:none}.opening-foot{position:relative;padding:0 4%}.finder-band{margin-top:-22px;padding-bottom:18px}.finder-box{padding:17px 14px}.finder-box .tabs{display:grid;grid-template-columns:repeat(3,1fr)}.finder-box .tab{text-align:center;padding:10px 4px;font-size:8px}.finder-box form,.search-fields{grid-template-columns:1fr 1fr}.manifesto{padding:48px 0}.manifesto-head{display:block}.manifesto-head>p{margin-top:12px}.desk-layout{grid-template-columns:1fr}.desk-industrial{grid-column:auto;min-height:360px}.desk-agri{display:grid;grid-template-columns:.78fr 1.22fr;min-height:310px}.agri-image{min-height:310px}.listing-filters{grid-template-columns:1fr 1fr}.listing-grid{grid-template-columns:1fr}.inventory{padding:48px 0}.locality,.method,.faq{padding:50px 0}}
 @media(max-width:390px){.finder-box form,.search-fields{grid-template-columns:1fr}.desk-agri{display:flex}.agri-image{min-height:155px}}
+
+
+/* ACRE & FEET — Raipur marketplace reference design */
+:root{--ink:#102b4d;--forest:#123b62;--lime:#ffd21a;--paper:#fff;--line:#e2e9f0;--muted:#65788c;--serif:'DM Sans',Arial,sans-serif}
+html{scroll-padding-top:86px}
+body{background:#fff;color:#102b4d;font-family:'DM Sans',Arial,sans-serif}
+.topline{display:none}
+.masthead{height:76px;background:#fff;border-bottom:1px solid #e8edf2;box-shadow:0 2px 12px #0d31500a}
+.masthead>.wide{gap:24px}
+.brandmark img{height:52px;max-width:220px}
+.masthead nav{gap:25px}
+.masthead nav a{font-size:12px;letter-spacing:0;text-transform:none;font-weight:700;color:#122c4e}
+.mast-cta{background:#ffd21a;color:#142b48;border-radius:7px;padding:14px 18px;font-size:11px;font-weight:800;letter-spacing:0;text-transform:none}
+main{display:flex;flex-direction:column}
+.opening{order:1;min-height:420px;background:#123b62}
+.opening-photo{inset:0;background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2400&q=90');background-position:center 48%}
+.opening-shade{background:linear-gradient(90deg,rgba(7,37,66,.96) 0%,rgba(7,37,66,.86) 36%,rgba(7,37,66,.23) 76%,rgba(7,37,66,.08) 100%),linear-gradient(0deg,rgba(7,37,66,.3),transparent 55%)}
+.opening-inner{min-height:390px;padding:52px 0 55px;grid-template-columns:1fr 80px}
+.opening-copy{max-width:720px}
+.overline,.eyebrow{color:#ffd21a;font-size:11px;letter-spacing:.08em}
+.opening h1{font-size:clamp(48px,6.2vw,76px);line-height:.98;letter-spacing:-.055em;margin:18px 0 12px}
+.opening h1 em{font-family:'DM Sans',Arial,sans-serif;font-style:normal;color:#ffd21a;font-weight:800;letter-spacing:-.05em}
+.opening-copy>p{font-size:15px;line-height:1.65;max-width:650px;color:#f2f6fa}
+.opening-actions{margin-top:22px}
+.lime-button{background:#ffd21a;color:#102b4d;border-radius:7px;font-weight:800;padding:14px 22px}
+.light-link{font-weight:700}
+.opening-note,.opening-foot{display:none}
+.vertical-index{opacity:.7}
+.finder-band{order:2;position:relative;z-index:5;margin-top:-36px;padding:0 0 28px;background:transparent}
+.finder-layout{display:block}
+.finder-intro{display:none}
+.finder-box{background:#fff;color:#102b4d;border:1px solid #d9e4ed;border-radius:14px;box-shadow:0 12px 35px #0c34531c;padding:18px 22px 20px;display:grid;grid-template-columns:1fr 2.4fr;gap:12px}
+.finder-head{grid-column:1/-1;display:none}
+.finder-box .tabs{display:flex;gap:8px;align-items:center;grid-column:1/-1;margin:0}
+.finder-box .tab{flex:1;background:#f4f8fb;border:1px solid #dce6ef;color:#234562;border-radius:7px;padding:12px 8px;font-size:11px;font-weight:800}
+.finder-box .tab.active{background:#ffd21a;border-color:#ffd21a;color:#102b4d}
+.finder-box form{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:1.05fr 1.2fr .85fr 190px;gap:12px;align-items:end}
+.finder-box label{font-size:10px;font-weight:800;color:#1b3858}
+.finder-box select{height:46px;border:1px solid #d7e1ea;border-radius:7px;background:#fff;color:#243e59;padding:0 12px;margin-top:6px;font-size:12px}
+.search-fields{display:contents}
+.search-submit{height:46px;background:#ffd21a;color:#102b4d;border-radius:7px;font-size:12px;font-weight:800}
+.market-trust-strip{order:3;background:#fff;padding:18px 0 20px;border:0}
+.market-trust-strip .wide{display:flex;justify-content:space-between;gap:12px;color:#102b4d;font-size:11px;letter-spacing:0;font-weight:800}
+.market-trust-strip i{color:#e8b900}
+.land-feature{display:none}
+.inventory{order:4;background:#fff;padding:22px 0 52px}
+.inventory-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:22px}
+.inventory-heading h2{font-size:clamp(30px,3.3vw,42px);line-height:1.05;letter-spacing:-.05em;color:#102b4d;margin:10px 0}
+.inventory-heading h2 em{font-style:normal;color:#175f96}
+.inventory-heading>p{max-width:340px;font-size:12px;line-height:1.6;color:#697e91}
+.listing-filters{background:#f5f8fb;border:1px solid #e5ebf1;border-radius:9px;padding:12px;margin-bottom:14px}
+.listing-filters label{font-size:9px;font-weight:800;color:#4f657a}
+.listing-filters input,.listing-filters select{height:40px;border:1px solid #d8e2eb;border-radius:6px;padding:0 10px}
+.listing-filters button{background:#155d96;border-radius:6px;font-weight:800}
+.listing-filters .filter-clear{background:#e6edf3;color:#24445f}
+.listing-count{color:#64788c;font-size:11px}
+.listing-grid{gap:18px}
+.listing-card{border:1px solid #e1e8ef!important;border-radius:10px!important;overflow:hidden;box-shadow:0 5px 18px #102b4d12!important}
+.listing-card>img,.listing-placeholder{height:190px}
+.listing-body{padding:15px!important}
+.listing-type{color:#bd8c00!important;font-weight:800}
+.listing-body h3{color:#102b4d;font-size:17px}
+.listing-price{color:#155d96!important;font-weight:800}
+.listing-actions button{border-radius:6px!important}
+.manifesto{order:5;background:#f3f7fa;padding:48px 0 54px}
+.manifesto-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:24px}
+.manifesto-head h2{font-size:clamp(34px,4vw,48px);color:#102b4d;letter-spacing:-.05em}
+.manifesto-head h2 em{color:#17639a}
+.manifesto-head>p{max-width:340px;color:#63798d;font-size:12px;line-height:1.65}
+.desk-layout{grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+.desk-industrial,.desk-agri,.desk-resale{min-height:330px;border-radius:10px}
+.desk-industrial{padding:23px}
+.desk-industrial-copy{max-width:100%}
+.desk-industrial h3{font-size:38px}
+.desk-agri{display:flex;flex-direction:column}
+.agri-image{min-height:135px}
+.agri-copy{padding:18px;flex:1}
+.desk-agri h3{font-size:31px}
+.desk-resale{padding:22px}
+.desk-resale h3{font-size:35px}
+.locality{order:6;background:#0d3154;color:#fff;padding:55px 0}
+.locality h2{color:#fff}
+.locality .eyebrow{color:#ffd21a}
+.locality-map{background:#17476e;border:1px solid #326080;border-radius:10px}
+.locality-map button{background:#fff;color:#123b62;border-radius:7px}
+.locality-map .map-core{background:#ffd21a;color:#102b4d}
+.method{order:7;background:#fff;padding:55px 0}
+.method h2,.faq h2{color:#102b4d}
+.method-steps article{background:#f3f7fa;border-top:3px solid #ffd21a;border-radius:8px}
+.owner-zone{order:8;background:#123b62;padding:60px 0}
+.owner-copy .eyebrow{color:#ffd21a}
+.form-card{border-radius:12px}
+.form-submit{background:#ffd21a;color:#102b4d;border-radius:7px;font-weight:800}
+.faq{order:9;background:#f4f7fa;padding:55px 0}
+.last-call{order:10;background:#ffd21a;color:#102b4d}
+.last-call h2{color:#102b4d}
+.last-call a{background:#102b4d;color:#fff;border-radius:7px}
+.site-footer{background:#0b2948;color:#eaf1f7}
+.site-footer .footer-brand{color:#fff}
+.mobile-dock{display:none}
+.float-wa{background:#ffd21a;color:#102b4d;border-radius:30px;font-weight:800}
+@media(max-width:900px){
+ .finder-box{display:block}.finder-box .tabs{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:12px}
+ .finder-box form{grid-template-columns:1fr 1fr}.search-fields{display:contents}
+ .desk-layout{grid-template-columns:1fr 1fr}.desk-industrial{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .masthead{height:66px}.masthead nav{top:66px}
+ .opening{min-height:0}.opening-inner{min-height:0;padding:50px 0 70px;display:block}
+ .opening h1{font-size:clamp(43px,11vw,64px)}.opening-copy>p{font-size:13px}
+ .vertical-index{display:none}
+ .finder-band{margin-top:-28px;padding-bottom:12px}
+ .finder-box{padding:14px;border-radius:11px}
+ .finder-box .tabs{grid-template-columns:repeat(3,1fr);gap:6px}
+ .finder-box .tab{font-size:9px;padding:10px 4px}
+ .finder-box form{grid-template-columns:1fr 1fr;gap:9px}
+ .search-fields{display:contents}
+ .search-submit{grid-column:1/-1}
+ .market-trust-strip{padding:14px 0}
+ .market-trust-strip .wide{flex-wrap:wrap;justify-content:center;font-size:9px}
+ .inventory{padding:28px 0 40px}
+ .inventory-heading{display:block}.inventory-heading>p{margin-top:8px}
+ .listing-filters{grid-template-columns:1fr 1fr}
+ .manifesto{padding:40px 0}
+ .manifesto-head{display:block}.manifesto-head>p{margin-top:10px}
+ .desk-layout{grid-template-columns:1fr}
+ .desk-industrial{grid-column:auto;min-height:330px}
+ .desk-agri{display:grid;grid-template-columns:.8fr 1.2fr;min-height:300px}
+ .agri-image{min-height:300px}
+ .locality,.method,.faq{padding:42px 0}
+ .owner-zone{padding:45px 0}
+ .mobile-dock{display:flex}
+ .float-wa{bottom:76px}
+}
+@media(max-width:390px){.finder-box form{grid-template-columns:1fr}.desk-agri{display:flex}.agri-image{min-height:150px}}
