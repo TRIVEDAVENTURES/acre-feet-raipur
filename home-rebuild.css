@@ -618,3 +618,21 @@ a,button{transition:background-color .18s ease,color .18s ease,border-color .18s
  .owner-review-note{font-size:10px}
  .mast-cta{padding:11px 10px;font-size:9px}
 }
+
+/* Smart Selection — segment-aware buyer brief */
+.smart-form{display:block!important;grid-column:1/-1!important}
+.smart-step{display:flex;align-items:center;gap:12px;margin:8px 0 13px;color:#102b4d}
+.smart-step-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#102b4d;color:#f4bf24;font-size:12px;font-weight:900;flex:0 0 auto}
+.smart-step b{display:block;font-size:14px}.smart-step small{display:block;color:#718397;font-size:10px;margin-top:3px}
+.smart-segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:17px}
+.smart-segment{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:13px;border:1px solid #dce5ed;border-radius:9px;background:#f7fafc;color:#173a5c;cursor:pointer}
+.smart-segment>span{font-size:22px;color:#bd920e}.smart-segment b{font-size:12px}.smart-segment small{font-size:9px;color:#718397}
+.smart-segment.active{border:2px solid #d5a916;background:#fff9e4;box-shadow:0 4px 14px #d6aa2020;padding:12px}
+.smart-fields,.smart-question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.smart-form label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:800;color:#1b3858}
+.smart-form select{height:44px;border:1px solid #d7e1ea;border-radius:7px;background:#fff;color:#243e59;padding:0 11px;font-size:12px}
+.smart-followups{padding:13px;background:#f4f7fa;border:1px solid #e4ebf1;border-radius:10px;margin:12px 0 15px}
+.smart-followups .smart-step{margin-top:0}.smart-followups .smart-step-no{background:#f4bf24;color:#102b4d}
+.smart-note{font-size:10px;color:#718397;line-height:1.5;margin:9px 0 0}
+@media(max-width:700px){.smart-segments{gap:6px}.smart-segment{padding:10px 8px}.smart-segment b{font-size:11px}.smart-segment small{font-size:8px}.smart-fields,.smart-question-grid{grid-template-columns:1fr 1fr;gap:9px}.smart-form select{font-size:11px;padding:0 7px}}
+@media(max-width:390px){.smart-fields,.smart-question-grid{grid-template-columns:1fr}}
