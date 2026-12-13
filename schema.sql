@@ -48,3 +48,32 @@ CREATE TABLE IF NOT EXISTS owner_submissions (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS owner_submissions_status_created_idx ON owner_submissions(status, created_at DESC);
+
+-- Additive lead qualification and follow-up fields. Existing records are preserved.
+ALTER TABLE enquiries
+  ADD COLUMN IF NOT EXISTS assigned_to TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS follow_up_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS site_visit_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS deal_stage TEXT NOT NULL DEFAULT 'new',
+  ADD COLUMN IF NOT EXISTS budget TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS preferred_location TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS notes TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS lead_type TEXT NOT NULL DEFAULT 'buyer',
+  ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'website',
+  ADD COLUMN IF NOT EXISTS campaign TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS land_size TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS purpose TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS fund_status TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS timeline TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS lead_score INTEGER NOT NULL DEFAULT 0;
+
+ALTER TABLE owner_submissions
+  ADD COLUMN IF NOT EXISTS assigned_to TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS follow_up_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS deal_stage TEXT NOT NULL DEFAULT 'new',
+  ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'website',
+  ADD COLUMN IF NOT EXISTS lead_score INTEGER NOT NULL DEFAULT 0;
+
+CREATE INDEX IF NOT EXISTS enquiries_follow_up_idx ON enquiries(follow_up_at);
+CREATE INDEX IF NOT EXISTS enquiries_site_visit_idx ON enquiries(site_visit_at);
+CREATE INDEX IF NOT EXISTS owner_submissions_follow_up_idx ON owner_submissions(follow_up_at);
