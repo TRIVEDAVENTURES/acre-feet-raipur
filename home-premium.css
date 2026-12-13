@@ -1,0 +1,57 @@
+/* ACRE & FEET — unmistakable premium editorial theme */
+:root{--ink:#172a22;--deep:#0b2118;--green:#087653;--paper:#f3f1e9;--gold:#cbb487;--line:#dfe5dc;--muted:#66766c}
+html{scroll-behavior:smooth}body{background:var(--paper)!important;color:var(--ink)!important;font-family:'Manrope','Hind',sans-serif!important}
+.shell{width:min(1280px,90%)!important}
+.utility{background:#071b13!important;color:#d9e2db!important}.utility-in{height:34px!important}.utility a{color:var(--gold)!important}
+.site-header{height:86px!important;background:#fbfbf7!important;border-bottom:1px solid #d9e0d7!important;box-shadow:0 8px 30px #10271f08}
+.logo img{height:62px!important}.site-header nav{gap:34px!important}.site-header nav a{font-size:11px!important;letter-spacing:.04em!important;text-transform:uppercase}
+.call-link,.post-link{border-radius:2px!important;text-transform:uppercase;letter-spacing:.08em!important;font-size:9px!important;padding:14px 18px!important}.post-link{background:#087653!important}
+.hero{min-height:740px!important;background:#0b2118!important}
+.hero-image{background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2400&q=90')!important;background-position:center 48%!important;transform:scale(1.025)!important}
+.hero-overlay{background:linear-gradient(90deg,rgba(4,22,15,.96) 0%,rgba(4,22,15,.82) 42%,rgba(4,22,15,.28) 100%),linear-gradient(0deg,rgba(4,22,15,.45),transparent 60%)!important}
+.hero-content{min-height:660px!important;grid-template-columns:minmax(0,1.25fr) minmax(350px,.7fr)!important;gap:9%!important;padding:90px 0 86px!important}
+.kicker{color:var(--gold)!important;letter-spacing:.23em!important;font-size:9px!important}.kicker i{background:var(--gold)!important;width:34px!important}
+.hero h1{font-size:clamp(60px,7vw,94px)!important;line-height:.98!important;letter-spacing:-.085em!important;margin:30px 0 24px!important;max-width:760px}
+.hero h1 em{color:var(--gold)!important;font-family:Georgia,serif!important;font-weight:500!important;letter-spacing:-.065em!important}
+.hero-copy>p{font-size:14px!important;line-height:2!important;max-width:570px!important;color:#e1e9e2!important}
+.hero-proof span{border-radius:2px!important;background:#ffffff0b!important;border-color:#ffffff30!important;padding:10px 13px!important;font-size:9px!important}
+.primary-cta{background:var(--gold)!important;color:#10251b!important;border-radius:2px!important;padding:18px 22px!important;text-transform:uppercase!important;letter-spacing:.08em!important;font-size:9px!important}
+.text-cta{font-size:10px!important;text-transform:uppercase;letter-spacing:.08em}
+.hero-side{border-radius:2px!important;padding:30px!important;background:#fbfbf7!important;box-shadow:0 30px 90px #0007!important}
+.side-label{font-size:9px!important;letter-spacing:.2em!important;text-transform:uppercase!important;color:#78847a!important}
+.intent-card{padding:19px 0!important}.intent-icon{border-radius:2px!important;background:#e9efe8!important;color:#087653!important;width:42px!important;height:42px!important}
+.intent-card b{font-size:14px!important}.intent-card small{font-size:9px!important}.intent-card>i{color:#b49a6b!important}
+.side-contact{border-top:1px solid #e4e7df;margin-top:8px;padding-top:19px!important}.side-contact a{color:#087653!important}
+.hero-bottom{background:#071b13!important;border-top:1px solid #ffffff30!important}.hero-bottom>.shell{height:52px!important;font-size:8px!important;letter-spacing:.2em!important}
+.trust-row{background:#fbfbf7!important}.trust-items{padding:28px 0!important}.trust-items>div>b{font-size:27px!important;color:#b49a6b!important}.trust-items strong{font-size:11px!important;text-transform:uppercase;letter-spacing:.04em}.trust-items small{font-size:9px!important}
+.section{padding:104px 0!important}.choose-section{background:#f3f1e9!important}
+.eyebrow{color:#a2875b!important;font-size:9px!important;letter-spacing:.22em!important}
+.section-intro h2,.search-copy h2,.locations-layout h2,.seller-copy h2,.faq-layout h2{font-size:clamp(44px,5vw,64px)!important;line-height:1.01!important;letter-spacing:-.075em!important}
+.section-intro h2 em,.search-copy h2 em,.locations-layout h2 em,.seller-copy h2 em,.faq-layout h2 em{font-family:Georgia,serif!important;font-weight:500!important;color:#087653!important}
+.section-intro>p{font-size:11px!important;line-height:2!important}
+.choice-grid{gap:20px!important}.choice{min-height:430px!important;border-radius:2px!important;padding:25px!important}
+.choice:before{background:linear-gradient(180deg,#06190f12 0%,#06190f20 34%,#06190fe8 100%)!important}
+.choice-top{font-size:8px!important;letter-spacing:.2em!important;color:#e2d0ad!important}
+.choice h3{font-size:34px!important;line-height:1.03!important;letter-spacing:-.065em!important}
+.choice p{font-size:10px!important;line-height:1.8!important}
+.choice-link{border-radius:2px!important;background:#f4f1e8!important;text-transform:uppercase;letter-spacing:.07em!important;font-size:8px!important;padding:12px 14px!important}
+.search-section,.seller-section{background:#e8eee7!important}.search-panel,.form-card{border-radius:2px!important;box-shadow:0 24px 70px #172b2415!important}
+.search-panel{padding:32px!important}.search-panel-head h3{font-size:26px!important;letter-spacing:-.06em!important}
+.search-symbol{color:#b49a6b!important}.tabs{border-radius:2px!important;background:#eef1e9!important}.tab{border-radius:1px!important}.tab.active{background:#087653!important}
+.search-panel select,.form-card input,.form-card select,.form-card textarea,.listing-filters input,.listing-filters select{border-radius:2px!important;background:#fdfdf9!important;border-color:#d8e0d7!important}
+.search-submit,.form-submit{border-radius:2px!important;background:#087653!important;text-transform:uppercase;letter-spacing:.08em!important;font-size:10px!important}
+.inventory-section,.process-section,.faq-section{background:#fbfbf7!important}
+.listing-filters{border-radius:2px!important;background:#f0f2eb!important}.listing-filters button{border-radius:2px!important;background:#087653!important}
+.listing-card{border-radius:2px!important;box-shadow:0 12px 35px #10271f0c!important}.listing-card>img,.listing-placeholder{height:245px!important}
+.listing-body h3{font-size:18px!important;letter-spacing:-.04em!important}.listing-price{color:#087653!important}
+.listing-actions button{border-radius:2px!important}
+.locations-section{background:#f0f0e9!important}.location-list button{border-color:#d9dfd5!important}.location-list button span{color:#ad9365!important}
+.process-grid article{border-radius:2px!important;background:#f6f7f1!important;border-color:#e0e5dc!important}.process-grid article>span{color:#b49a6b!important}
+.form-tabs{background:#eff2eb!important}.form-tab.active{box-shadow:inset 0 -3px #087653!important;color:#087653!important}
+.form-card form{padding:30px!important}.form-card input,.form-card select{height:47px!important}
+.faq-list details{border-color:#e0e5dc!important}.faq-list summary{font-size:13px!important}
+.closing-cta{background:#0b261c!important}.closing-inner>div>span{color:var(--gold)!important}.closing-inner h2 em{color:var(--gold)!important}.closing-inner>a{border-radius:2px!important;background:var(--gold)!important;text-transform:uppercase;letter-spacing:.07em;font-size:9px!important}
+.footer{background:#061b12!important}.float-wa{border-radius:2px!important;background:#087653!important}
+.mobile-dock{background:#fbfbf7!important}
+@media(max-width:760px){.site-header{height:70px!important}.site-header nav{top:70px!important}.hero{min-height:0!important}.hero-content{min-height:0!important;padding:56px 0 42px!important;grid-template-columns:1fr!important;gap:26px!important}.hero h1{font-size:clamp(48px,11vw,68px)!important}.hero-side{padding:22px!important}.section{padding:66px 0!important}.choice{min-height:310px!important}.listing-card>img,.listing-placeholder{height:225px!important}.search-panel{padding:22px!important}.form-card form{padding:22px!important}}
+@media(max-width:420px){.hero h1{font-size:46px!important}.section-intro h2,.search-copy h2,.locations-layout h2,.seller-copy h2,.faq-layout h2{font-size:40px!important}}
