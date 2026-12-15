@@ -826,3 +826,26 @@ body{background:var(--paper);color:var(--ink)}
 footer{background:#091d30}
 @media(max-width:900px){.segment-rail>.wide{grid-template-columns:1fr 1fr}.segment-card:last-child{grid-column:1/-1}}
 @media(max-width:700px){.opening{min-height:0}.opening-photo{inset:0;opacity:.5}.opening-shade{background:linear-gradient(90deg,#0b2742f5,#0b2742c9 75%,#0b274270),linear-gradient(0deg,#091d30 0%,transparent 55%)}.opening-inner{padding:54px 0 70px}.segment-rail>.wide{grid-template-columns:1fr;gap:12px}.segment-card,.segment-card:last-child{grid-column:auto;min-height:260px}.finder-band{padding:58px 0}.finder-box{padding:20px;box-shadow:6px 6px 0 #cbd4dc}}
+
+
+/* ACRE & FEET — refined luxury palette + typography */
+:root{--ink:#14283b;--forest:#102a43;--lime:#c9a45f;--paper:#f7f5f0;--line:#e2e5e8;--muted:#667789;--serif:'Playfair Display',Georgia,serif}
+body{font-family:'Manrope','DM Sans',sans-serif;color:#14283b;background:#f7f5f0}
+h1,h2,h3,h4,.brand-type b,.segment-card h2,.listing-body h3{font-family:'Manrope','DM Sans',sans-serif;letter-spacing:-.045em}
+.opening{background:#102a43}
+.opening-shade{background:linear-gradient(90deg,#0a2239 0%,#0a2239 27%,rgba(10,34,57,.91) 44%,rgba(10,34,57,.25) 79%,rgba(10,34,57,.14) 100%),linear-gradient(0deg,#081a2b 0%,transparent 22%)}
+.opening h1{font-weight:800;letter-spacing:-.075em}
+.opening h1 em,.manifesto-head h2 em,.inventory-heading h2 em,.finder-intro h2 em,.locality h2 em,.method-heading h2 em,.owner-copy h2 em,.faq h2 em{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:#dfc28a}
+.overline,.eyebrow{color:#dfc28a}
+.lime-button{background:#c9a45f;color:#10263b;border-radius:2px}
+.masthead nav a{font-weight:700;letter-spacing:.015em}
+.finder-band,.locality{background:#edf0f2}
+.finder-box{box-shadow:10px 10px 0 #d8dfe4;border:1px solid #e1e6ea}
+.tab.active,.search-submit,.form-submit,.listing-actions button:last-child{background:#102a43!important}
+.segment-card{border-radius:4px;box-shadow:0 16px 36px #102a431c}
+.segment-number,.segment-link{color:#e4c98f}
+.inventory{background:#faf9f6}
+.listing-card{border-radius:4px!important;box-shadow:0 10px 28px #102a4310!important}
+.listing-type{color:#a17e42!important}
+.listing-price{color:#102a43!important}
+@media(max-width:700px){.opening h1{letter-spacing:-.065em}.finder-box{box-shadow:5px 5px 0 #d8dfe4}}
