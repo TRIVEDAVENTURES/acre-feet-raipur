@@ -39,3 +39,22 @@ body[data-segment="agriculture"] .hero{background:url('https://images.unsplash.c
 .requirement form{background:#fff}
 footer{background:#091d30}
 @media(max-width:800px){.hero{background-position:center}.hero:before{background:linear-gradient(90deg,rgba(7,28,48,.94),rgba(7,28,48,.72))}}
+
+
+/* ACRE & FEET — refined luxury palette + typography */
+:root{--navy:#102a43;--navy2:#1d4565;--gold:#c9a45f;--paper:#f7f5f0;--ink:#14283b;--muted:#667789;--line:#e2e5e8}
+body{font-family:'Manrope','DM Sans',sans-serif;color:#14283b;background:#f7f5f0}
+h1,h2,h3,h4,.brand{font-family:'Manrope','DM Sans',sans-serif;letter-spacing:-.04em}
+.brand{font-weight:800}
+.hero{background-color:#102a43}
+.hero:before{background:linear-gradient(90deg,rgba(8,29,48,.96),rgba(8,29,48,.84) 49%,rgba(8,29,48,.42))}
+.hero h1{font-weight:800;letter-spacing:-.065em}
+.hero h1 em,.intro h2 em,.how h2 em,.section-head h2 em,.requirement h2 em{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:#dfc28a}
+.eyebrow{color:#dfc28a}
+.header-cta,.gold-btn{background:#c9a45f;color:#10263b;border-radius:2px}
+.filters button,.requirement form button{background:#102a43}
+.how,.types{background-color:#edf0f2}
+.cards article{border-radius:4px;box-shadow:0 10px 28px #102a4310}
+.cards article small{color:#a17e42}
+.requirement{background:#102a43}
+footer{background:#081a2b}
