@@ -762,3 +762,67 @@ a,button{transition:background-color .18s ease,color .18s ease,border-color .18s
 .owner-zone .owner-review-note{border-radius:7px}
 @media(max-width:900px){.owner-layout{grid-template-columns:1fr 1fr!important;gap:28px!important}.owner-copy:before{left:-13px}}
 @media(max-width:700px){.owner-layout{grid-template-columns:1fr!important;gap:27px!important}.owner-copy{max-width:none;padding:0 0 0 12px}.owner-copy:before{left:0}.owner-copy h2{font-size:clamp(34px,8.5vw,43px)!important;max-width:100%!important}.owner-intro{font-size:12px!important}.owner-steps{grid-template-columns:1fr;gap:8px}.owner-steps>div{padding:10px}.owner-tags{gap:6px}.owner-tags span{font-size:8px}.owner-copy .owner-call{width:100%}.owner-zone .form-card form{padding:18px}.owner-zone .form-title b{font-size:21px}}
+
+
+
+/* ACRE & FEET marketplace visual system — navy / gold */
+:root{--ink:#14283d;--forest:#102f4d;--lime:#d9b45c;--paper:#f6f4ef;--line:#dce2e8;--muted:#687789;--serif:'Playfair Display',Georgia,serif}
+body{background:var(--paper);color:var(--ink)}
+.topline{background:#091d30;color:#dbe3eb}
+.topline a{color:#e4c477}
+.masthead{background:#fff;border-bottom-color:#e3e7eb}
+.mast-cta,.search-submit,.form-submit{background:#102f4d;color:#fff}
+.mast-cta:hover,.search-submit:hover,.form-submit:hover{background:#1a4568}
+.opening{min-height:650px;background:#102f4d}
+.opening-photo{inset:0 0 0 28%;background-image:url('https://images.unsplash.com/photo-1600597292815-ffad4c1539a9?auto=format&fit=crop&w=2400&q=90');background-position:center 48%}
+.opening-shade{background:linear-gradient(90deg,#0b2742 0%,#0b2742 26%,rgba(11,39,66,.91) 43%,rgba(11,39,66,.25) 78%,rgba(11,39,66,.15) 100%),linear-gradient(0deg,#091d30 0%,transparent 22%)}
+.overline,.eyebrow{color:#b58c3c}
+.opening h1 em,.manifesto-head h2 em,.inventory-heading h2 em,.finder-intro h2 em,.locality h2 em,.method-heading h2 em,.owner-copy h2 em,.faq h2 em{color:#e3c477}
+.lime-button{background:#d9b45c;color:#10243a}
+.opening-note{border-color:#ffffff45;color:#d8e1e9}
+.vertical-index b{color:#e3c477}
+.finder-band{background:#e9edf1}
+.finder-intro>p{color:#66778a}
+.finder-aside{border-color:#c49b4d;color:#687789}
+.finder-aside b{color:#102f4d}
+.finder-box{background:#fff;box-shadow:12px 12px 0 #cbd4dc;border:1px solid #e1e6eb}
+.finder-head{color:#9a762f}
+.tabs{background:#edf1f4}
+.tab{color:#5f7082}
+.tab.active{background:#102f4d;color:#fff}
+.finder-box label,.form-card label{color:#536477}
+.finder-box select,.form-card input,.form-card select,.form-card textarea,.listing-filters input,.listing-filters select{border-color:#d7dfe6;outline-color:#c49b4d}
+.smart-live-summary{background:#f2f5f7;border-color:#dce3e9}
+.category-rail{background:#fff;border-color:#e0e5ea}
+.segment-rail>.wide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.segment-card{min-height:320px;padding:30px;border-radius:3px;box-shadow:0 12px 30px #102f4d18;border:1px solid #ffffff25}
+.segment-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,27,46,.88),rgba(7,27,46,.22));z-index:0}
+.segment-card>*{position:relative;z-index:1}
+.resale-segment{background: url('https://images.unsplash.com/photo-1600597292815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85') center/cover}
+.commercial-segment{background: url('https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1000&q=85') center/cover}
+.agriculture-segment{background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85') center/cover}
+.segment-number,.segment-link{color:#e8c878}
+.segment-card h2 em{color:#f0d38e}
+.segment-card p{color:#f0f3f6}
+.inventory{background:#f7f8f9}
+.inventory-heading h2{color:#102f4d}
+.inventory-heading h2 em{color:#b58c3c}
+.listing-filters{background:#edf1f4;border-color:#dce3e9}
+.listing-filters button{background:#102f4d;color:#fff}
+.listing-filters .filter-clear{background:transparent;color:#102f4d;border:1px solid #b9c6d2}
+.listing-card{border:1px solid #e0e5ea!important;border-radius:3px!important;box-shadow:0 8px 22px #102f4d0d!important}
+.listing-body h3{color:#102f4d}
+.listing-type{color:#a17a32!important}
+.listing-price{color:#102f4d!important}
+.listing-actions button:last-child{background:#102f4d!important}
+.locality{background:#e9edf1}
+.locality-map{background-color:#dce5eb;border-color:#c6d2dc}
+.locality-map button i{background:#d9b45c;color:#10243a}
+.owner-zone{background:#102f4d}
+.owner-copy h2 em{color:#e3c477}
+.owner-call{border-color:#71879b}
+.form-card{background:#fff;border-color:#dce3e9}
+.form-tab.active{background:#102f4d}
+footer{background:#091d30}
+@media(max-width:900px){.segment-rail>.wide{grid-template-columns:1fr 1fr}.segment-card:last-child{grid-column:1/-1}}
+@media(max-width:700px){.opening{min-height:0}.opening-photo{inset:0;opacity:.5}.opening-shade{background:linear-gradient(90deg,#0b2742f5,#0b2742c9 75%,#0b274270),linear-gradient(0deg,#091d30 0%,transparent 55%)}.opening-inner{padding:54px 0 70px}.segment-rail>.wide{grid-template-columns:1fr;gap:12px}.segment-card,.segment-card:last-child{grid-column:auto;min-height:260px}.finder-band{padding:58px 0}.finder-box{padding:20px;box-shadow:6px 6px 0 #cbd4dc}}
