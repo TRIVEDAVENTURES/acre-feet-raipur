@@ -129,3 +129,41 @@ header{height:auto;min-height:70px;padding:14px 18px;gap:12px;flex-wrap:wrap}
 footer{padding:28px 20px;gap:15px}footer span{margin-right:0}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ACRE & FEET — DISTINCT MARKET SYSTEM (2026) */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--navy:#171a17;--navy2:#252b22;--gold:#d6f45b;--paper:#f3f2ec;--ink:#171a17;--muted:#73776f;--line:#d9dbd1}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink)}
+.top{background:#171a17;color:#c9cec3}
+.top a,footer a{color:#d6f45b}
+header{background:rgba(243,242,236,.97);border-color:#d9dbd1}
+.brand{font-family:'Space Grotesk',sans-serif;color:#171a17;letter-spacing:-.07em}
+.brand i,footer i{color:#819d2d}
+.brand small{color:#73776f}
+nav a{color:#171a17;font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.header-cta,.gold-btn{background:#d6f45b;color:#171a17;border-radius:0;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.hero{background-color:#171a17}
+.hero:before{background:linear-gradient(90deg,rgba(17,21,17,.96),rgba(17,21,17,.82) 52%,rgba(17,21,17,.42))}
+.hero h1,.intro h2,.how h2,.section-head h2,.requirement h2{font-family:'Space Grotesk',sans-serif;letter-spacing:-.075em}
+.hero h1 em,.intro h2 em,.how h2 em,.section-head h2 em,.requirement h2 em{font-family:'Space Grotesk',sans-serif;color:#d6f45b}
+.eyebrow,.hero-side b,.types article span,.steps article b{color:#819d2d}
+.seal{border-color:#d6f45b;color:#d6f45b;border-radius:0}
+.intro h2,.section-head h2,.how h2{color:#171a17}
+.types{background:transparent;border-color:#d9dbd1}
+.types article{background:transparent;border-color:#d9dbd1;box-shadow:none}
+.types h3,.steps h3{font-family:'Space Grotesk',sans-serif;color:#171a17}
+.how{background:#e8e9df}
+.steps article{background:#fff;border:1px solid #d9dbd1;box-shadow:none}
+.filters{background:#e8e9df;border-color:#d9dbd1}
+.filters input,.filters select,.requirement input,.requirement select,.requirement textarea{border-color:#d9dbd1;border-radius:0}
+.filters button,.requirement form button,.pbody button{background:#171a17;color:#fff;border-radius:0}
+.cards article,.detail,.requirement form{border-color:#d9dbd1;border-radius:0;box-shadow:none}
+.cards article h3,.price{color:#171a17;font-family:'Space Grotesk',sans-serif}
+.cards article small{color:#78804e}
+.requirement{background:#171a17}
+.requirement .eyebrow{color:#d6f45b}
+.requirement h2,.requirement h2 em{color:#fff}
+.requirement h2 em{color:#d6f45b}
+.requirement form{background:#f8f8f1}
+footer{background:#171a17}
+@media(max-width:800px){.hero:before{background:linear-gradient(90deg,rgba(17,21,17,.96),rgba(17,21,17,.78))}}
