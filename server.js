@@ -59,6 +59,7 @@ app.get("/api/properties",async(req,res)=>{
     if(Number.isFinite(Number(req.query.minPrice))&&req.query.minPrice!==""){values.push(Number(req.query.minPrice));where.push("price >= $"+values.length);}
     if(Number.isFinite(Number(req.query.maxPrice))&&req.query.maxPrice!==""){values.push(Number(req.query.maxPrice));where.push("price <= $"+values.length);}
     if(Number.isFinite(Number(req.query.minArea))&&req.query.minArea!==""){values.push(Number(req.query.minArea));where.push("area_value >= $"+values.length);}
+    if(Number.isFinite(Number(req.query.maxArea))&&req.query.maxArea!==""){values.push(Number(req.query.maxArea));where.push("area_value <= $"+values.length);}
     if(req.query.areaUnit){values.push(String(req.query.areaUnit));where.push("area_unit = $"+values.length);}
     const sorts={newest:"created_at DESC",price_asc:"price ASC NULLS LAST",price_desc:"price DESC NULLS LAST",area_desc:"area_value DESC NULLS LAST"};
     const order=sorts[req.query.sort]||"featured DESC,created_at DESC";
@@ -67,7 +68,7 @@ app.get("/api/properties",async(req,res)=>{
   } catch {res.status(503).json({error:"Listings are temporarily unavailable"});}
 });
 app.get("/api/properties/:id",async(req,res)=>{
-  try{const q=await db("SELECT id,title,location,property_type,land_size,area_value,area_unit,price,price_unit,image_url,description,featured FROM properties WHERE id=$1 AND status='published'",[req.params.id]);if(!q.rowCount)return res.status(404).json({error:"Property not found"});res.json(q.rows[0]);}
+  try{const q=await db("SELECT id,title,location,property_type,property_condition,media,land_size,area_value,area_unit,price,price_unit,image_url,description,featured,created_at,updated_at FROM properties WHERE id=$1 AND status='published'",[req.params.id]);if(!q.rowCount)return res.status(404).json({error:"Property not found"});res.json(q.rows[0]);}
   catch{res.status(503).json({error:"Property details are temporarily unavailable"});}
 });
 app.get("/api/admin/properties",adminOnly,async(_req,res)=>{
