@@ -134,6 +134,56 @@ header.gold-header{height:92px;background:linear-gradient(100deg,#101719,#292321
   .showcase-content>h1{font-size:clamp(21px,7.6vw,27px)}
 }
 
+
+/* Clearer service-area label across desktop and mobile */
+.showcase-kicker{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(9px,1.5vw,18px);
+  max-width:100%;
+  padding:12px clamp(14px,2.2vw,25px);
+  margin:4px auto 17px;
+  border:1px solid rgba(233,189,88,.9);
+  border-radius:999px;
+  background:rgba(12,16,15,.72);
+  box-shadow:0 5px 22px rgba(0,0,0,.22),inset 0 0 18px rgba(233,189,88,.06);
+  color:#fff4d7;
+  font-size:clamp(11px,1.25vw,15px);
+  font-weight:800;
+  letter-spacing:clamp(.12em,.24vw,.2em);
+  line-height:1.35;
+  text-shadow:0 1px 5px #000;
+}
+.showcase-kicker:before,.showcase-kicker:after{
+  content:"";
+  display:block;
+  flex:0 0 clamp(18px,3vw,42px);
+  width:auto;
+  border-top:2px solid #e9bd58;
+  margin:0;
+}
+@media(max-width:700px){
+  .showcase-kicker{
+    display:flex;
+    width:max-content;
+    max-width:100%;
+    padding:10px 13px;
+    margin:3px auto 16px;
+    gap:9px;
+    font-size:clamp(10px,2.8vw,12px);
+    letter-spacing:.13em;
+    white-space:nowrap;
+  }
+  .showcase-kicker:before,.showcase-kicker:after{
+    flex-basis:16px;
+  }
+}
+@media(max-width:360px){
+  .showcase-kicker{gap:6px;padding:9px 9px;font-size:10px;letter-spacing:.1em}
+  .showcase-kicker:before,.showcase-kicker:after{flex-basis:11px}
+}
+
 </style></head><body>
 <header class="gold-header"><div class="wrap gold-nav"><a class="gold-logo" href="#top"><span class="logo-mark">⌂</span><b>ACRE <i>&</i> FEET</b><small>R A I P U R</small></a><nav class="nav" id="nav"><a href="#top">Home</a><a href="/resale.html">Resale Property</a><a href="/commercial.html">Large Land Deals</a><a href="#owner">Sell Property Free</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav><a class="gold-phone" href="tel:+918319341274">☎ &nbsp;+91 83193 41274</a><button class="menu" id="menu" aria-label="Toggle menu">☰</button></div></header>
 <main id="top">
