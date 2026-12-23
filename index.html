@@ -455,6 +455,28 @@ header.gold-header{height:92px;background:linear-gradient(100deg,#101719,#292321
  .gold-search-inner>.field:nth-child(4){grid-column:1/-1;}
  .gold-search button{height:52px;font-size:14px;letter-spacing:.08em;}
 }
+
+
+/* Premium category card content hierarchy */
+.cat-info{left:28px;right:28px;bottom:27px;}
+.cat-info small{display:inline-block;padding:7px 10px;border:1px solid rgba(233,189,88,.62);border-radius:5px;background:rgba(12,14,12,.48);font-size:9px;letter-spacing:.14em;}
+.cat-info h3{margin:13px 0 9px;text-shadow:0 2px 12px rgba(0,0,0,.55);}
+.cat-info p{font-size:12px;line-height:1.65;color:#f0eadc;margin:0 0 16px;}
+.cat-info .cat-cta{display:inline-flex;align-items:center;border:1px solid #e9bd58;border-radius:5px;background:linear-gradient(110deg,#f4d17b,#d8a33f);color:#17130c;padding:11px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;box-shadow:0 5px 16px rgba(0,0,0,.24);}
+.cat:after{inset:20% 0 0;background:linear-gradient(0deg,rgba(8,11,9,.96),rgba(8,11,9,.24) 65%,transparent);}
+@media(max-width:700px){
+ .section#markets{padding:62px 0;}
+ .section#markets .section-top{margin-bottom:25px;}
+ .section#markets .section-top h2{font-size:clamp(36px,9.5vw,46px);line-height:1.02;}
+ .section#markets .section-top p{font-size:12px;line-height:1.7;}
+ .category-grid{grid-template-rows:300px 245px 245px;gap:13px;}
+ .cat{border:1px solid #b18b4b;border-radius:12px;}
+ .cat-info{left:19px;right:19px;bottom:19px;}
+ .cat-info small{font-size:8px;padding:6px 8px;}
+ .cat-info h3{font-size:30px;margin:10px 0 7px;}
+ .cat-info p{font-size:11px;line-height:1.55;margin-bottom:12px;}
+ .cat-info .cat-cta{font-size:9px;padding:10px 12px;}
+}
 </style></head><body>
 <header class="gold-header"><div class="wrap gold-nav"><a class="gold-logo" href="#top"><span class="logo-mark">⌂</span><b>ACRE <i>&</i> FEET</b><small>R A I P U R</small></a><nav class="nav" id="nav"><a href="#top">Home</a><a href="/resale.html">Resale Property</a><a href="/commercial.html">Large Land Deals</a><a href="#owner">Sell Property Free</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav><a class="gold-phone" href="tel:+918319341274">☎ &nbsp;+91 83193 41274</a><button class="menu" id="menu" aria-label="Toggle menu">☰</button></div></header>
 <main id="top">
@@ -464,10 +486,10 @@ header.gold-header{height:92px;background:linear-gradient(100deg,#101719,#292321
 <div class="showcase-actions"><a href="#inventory" class="buy-action"><span>🛒</span><b>BUY PROPERTY<small>Find & Own Your Right Property</small></b></a><a href="#owner" class="sell-action"><span>♧</span><b>SELL YOUR PROPERTY <em>FREE</em><small>List Your Property with ACRE & FEET</small></b></a></div></div></section>
 <section class="trust-strip" id="about"><div class="wrap trust-grid"><div><span>♢</span><b>Verified Listings<small>Only genuine properties</small></b></div><div><span>♧</span><b>Expert Team<small>Local market expertise</small></b></div><div><span>▤</span><b>Complete Support<small>From listing to deal close</small></b></div><div><span>⌖</span><b>Raipur & Surroundings<small>Wider property network</small></b></div></div></section>
 <section class="gold-search"><div class="wrap gold-search-inner"><div><small>FIND YOUR NEXT OPPORTUNITY</small><h2>Find Properties in Raipur</h2></div><div class="field"><label>PROPERTY CATEGORY</label><select id="market"><option value="resale">Residential resale</option><option value="commercial">Industrial / Large Land</option><option value="agriculture">Agriculture land</option></select></div><div class="field"><label>LOCATION</label><select id="loc"><option>Raipur & nearby</option><option>Sejbahar</option><option>Mowa</option><option>Siltara</option><option>Kachna</option><option>Dharsiwa</option><option>Urla</option><option>New Rajendra Nagar</option><option>Abhanpur</option><option>Arang</option></select></div><div class="field"><label>PROPERTY TYPE</label><select id="type"><option>Any property type</option><option>Plot</option><option>House / Villa</option><option>Flat / Apartment</option><option>Industrial Land</option><option>Warehouse / Logistics Land</option><option>Agricultural Land</option></select></div><button id="searchBtn">SEARCH ↗</button></div></section>
-<section class="section" id="markets"><div class="wrap"><div class="section-top"><div><span class="eyebrow">CHOOSE YOUR MARKET</span><h2>Three ways to<br>move forward.</h2></div><p>Different property decisions need different information. Start with the market that matches your plan.</p></div><div class="category-grid">
-<a class="cat" href="/resale.html"><img src="https://images.unsplash.com/photo-1600597292815-ffad4c1539a9?auto=format&fit=crop&w=1300&q=85" alt="Modern residential home"><div class="cat-info"><small>01 / RESIDENTIAL RESALE</small><h3>Your next address<br>starts here.</h3><p>Plots, independent houses, villas and apartments across Raipur.</p><span>EXPLORE RESALE ↗</span></div></a>
-<a class="cat" href="/commercial.html"><img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1000&q=85" alt="Industrial warehouse"><div class="cat-info"><small>02 / COMMERCIAL & INDUSTRIAL</small><h3>Space to scale.</h3><p>Industrial, warehouse and logistics land measured in acres.</p><span>EXPLORE LAND ↗</span></div></a>
-<a class="cat" href="/agriculture.html"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85" alt="Agricultural fields"><div class="cat-info"><small>03 / AGRICULTURE</small><h3>Room to grow.</h3><p>Agricultural parcels and rural land opportunities.</p><span>EXPLORE AGRICULTURE ↗</span></div></a>
+<section class="section" id="markets"><div class="wrap"><div class="section-top"><div><span class="eyebrow">PROPERTY CATEGORIES</span><h2>Explore Properties<br>by Category.</h2></div><p>Different property decisions need different information. Start with the market that matches your plan.</p></div><div class="category-grid">
+<a class="cat" href="/resale.html"><img src="https://images.unsplash.com/photo-1600597292815-ffad4c1539a9?auto=format&fit=crop&w=1300&q=85" alt="Modern residential home"><div class="cat-info"><small>01 / RESIDENTIAL RESALE</small><h3>Find your next<br>address.</h3><p>Plots • Houses • Flats • Villas</p><span class="cat-cta">EXPLORE RESIDENTIAL ↗</span></div></a>
+<a class="cat" href="/commercial.html"><img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1000&q=85" alt="Industrial warehouse"><div class="cat-info"><small>02 / COMMERCIAL & INDUSTRIAL</small><h3>Space to scale.</h3><p>Industrial Land • Commercial Property • Warehouse</p><span class="cat-cta">EXPLORE COMMERCIAL ↗</span></div></a>
+<a class="cat" href="/agriculture.html"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85" alt="Agricultural fields"><div class="cat-info"><small>03 / AGRICULTURE LAND</small><h3>Room to grow.</h3><p>Agricultural Plots • Large Parcels • Farm Land</p><span class="cat-cta">EXPLORE AGRICULTURE ↗</span></div></a>
 </div></div></section>
 <section class="value-band"><div class="wrap value-grid"><div><span class="eyebrow">THE ACRE & FEET DIFFERENCE</span><h2>Less noise.<br>More clarity.</h2><p>We bring local property opportunities into one focused marketplace. Compare the details, understand the location and take the next step with a team that knows the region.</p></div><div class="value-list"><div><b>01</b><span>LOCAL MARKET FOCUS</span></div><div><b>02</b><span>THREE CLEAR SEGMENTS</span></div><div><b>03</b><span>PROPERTY-LED ENQUIRIES</span></div><div><b>04</b><span>HUMAN FOLLOW-THROUGH</span></div></div></div></section>
 <section class="listings" id="inventory"><div class="wrap"><div class="listing-head"><div><span class="eyebrow">LIVE MARKETPLACE</span><h2>Properties worth<br>a closer look.</h2></div><p>Only approved and published inventory from the ACRE & FEET database appears here.</p></div><div class="listing-meta" id="count">CONNECTING TO PUBLISHED INVENTORY…</div><div class="cards" id="cards"><div class="empty">Loading published properties…</div></div></div></section>
