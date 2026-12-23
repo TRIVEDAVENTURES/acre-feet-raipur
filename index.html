@@ -371,12 +371,44 @@ header.gold-header{height:92px;background:linear-gradient(100deg,#101719,#292321
   .gold-logo small{font-size:9px;letter-spacing:.58em;margin-top:7px;}
   .gold-nav .menu{margin-left:auto;position:relative;z-index:2;}
 }
+
+
+/* Larger, premium category chips inside both homepage cards */
+.showcase-card-copy .card-categories{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  margin:2px auto 17px;
+}
+.showcase-card-copy .card-categories span{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:34px;
+  padding:7px 12px;
+  border:1px solid rgba(233,189,88,.72);
+  border-radius:7px;
+  background:rgba(12,14,13,.62);
+  color:#fff4d6;
+  font-size:14px;
+  line-height:1.15;
+  font-weight:700;
+  letter-spacing:.015em;
+  text-shadow:0 1px 3px rgba(0,0,0,.65);
+}
+@media(max-width:700px){
+ .showcase-card-copy .card-categories{gap:7px;margin:2px auto 14px;}
+ .showcase-card-copy .card-categories span{font-size:13px;min-height:32px;padding:7px 10px;}
+}
 </style></head><body>
 <header class="gold-header"><div class="wrap gold-nav"><a class="gold-logo" href="#top"><span class="logo-mark">⌂</span><b>ACRE <i>&</i> FEET</b><small>R A I P U R</small></a><nav class="nav" id="nav"><a href="#top">Home</a><a href="/resale.html">Resale Property</a><a href="/commercial.html">Large Land Deals</a><a href="#owner">Sell Property Free</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav><a class="gold-phone" href="tel:+918319341274">☎ &nbsp;+91 83193 41274</a><button class="menu" id="menu" aria-label="Toggle menu">☰</button></div></header>
 <main id="top">
 <section class="showcase-hero"><div class="showcase-bg"></div><div class="showcase-overlay"></div><div class="wrap showcase-content"><div class="showcase-kicker">छत्तीसगढ़ की भरोसेमंद प्रॉपर्टी कंसल्टेंसी</div><h1>BUY <span>•</span> SELL <span>•</span> INVEST</h1><p>Resale Properties & Large Land Deals – All in One Place</p>
-<div class="showcase-cards"><a class="showcase-card resale-card" href="/resale.html"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1500&q=90" alt="Modern resale home in Raipur"><div class="showcase-card-shade"></div><div class="showcase-card-copy"><span class="gold-icon">⌂</span><h2>RESALE<br>PROPERTY</h2><div class="gold-rule"></div><span class="card-offer-label">RESIDENTIAL • COMMERCIAL</span><p>Plots &nbsp;|&nbsp; Houses &nbsp;|&nbsp; Flats<br>Commercial Properties</p><b>Explore Resale Properties <strong>→</strong></b></div></a>
-<a class="showcase-card land-card" href="/commercial.html"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1500&q=90" alt="Aerial agricultural and investment land"><div class="showcase-card-shade"></div><div class="showcase-card-copy land-card-copy"><span class="gold-icon">♧</span><h2>LARGE LAND<br>DEALS</h2><div class="gold-rule"></div><span class="card-offer-label">BUY • SELL • INVEST</span><p>Industrial Land &nbsp;|&nbsp; Commercial Land<br>Agriculture Land</p><b>Explore Large Land <strong>→</strong></b></div></a></div>
+<div class="showcase-cards"><a class="showcase-card resale-card" href="/resale.html"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1500&q=90" alt="Modern resale home in Raipur"><div class="showcase-card-shade"></div><div class="showcase-card-copy"><span class="gold-icon">⌂</span><h2>RESALE<br>PROPERTY</h2><div class="gold-rule"></div><span class="card-offer-label">RESIDENTIAL • COMMERCIAL</span><p class="card-categories"><span>Plots</span><span>Houses</span><span>Flats</span><span>Commercial Properties</span></p><b>Explore Resale Properties <strong>→</strong></b></div></a>
+<a class="showcase-card land-card" href="/commercial.html"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1500&q=90" alt="Aerial agricultural and investment land"><div class="showcase-card-shade"></div><div class="showcase-card-copy land-card-copy"><span class="gold-icon">♧</span><h2>LARGE LAND<br>DEALS</h2><div class="gold-rule"></div><span class="card-offer-label">BUY • SELL • INVEST</span><p class="card-categories"><span>Industrial Land</span><span>Commercial Land</span><span>Agriculture Land</span></p><b>Explore Large Land <strong>→</strong></b></div></a></div>
 <div class="showcase-actions"><a href="#inventory" class="buy-action"><span>🛒</span><b>BUY PROPERTY<small>Find & Own Your Right Property</small></b></a><a href="#owner" class="sell-action"><span>♧</span><b>SELL YOUR PROPERTY <em>FREE</em><small>List Your Property with ACRE & FEET</small></b></a></div></div></section>
 <section class="trust-strip" id="about"><div class="wrap trust-grid"><div><span>♢</span><b>Verified Listings<small>Only genuine properties</small></b></div><div><span>♧</span><b>Expert Team<small>Local market expertise</small></b></div><div><span>▤</span><b>Complete Support<small>From listing to deal close</small></b></div><div><span>⌖</span><b>Raipur & Surroundings<small>Wider property network</small></b></div></div></section>
 <section class="gold-search"><div class="wrap gold-search-inner"><div><small>FIND YOUR NEXT OPPORTUNITY</small><h2>Search properties in Raipur</h2></div><div class="field"><label>PROPERTY CATEGORY</label><select id="market"><option value="resale">Residential resale</option><option value="commercial">Industrial / Large Land</option><option value="agriculture">Agriculture land</option></select></div><div class="field"><label>LOCATION</label><select id="loc"><option>Raipur & nearby</option><option>Sejbahar</option><option>Mowa</option><option>Siltara</option><option>Kachna</option><option>Dharsiwa</option><option>Urla</option><option>New Rajendra Nagar</option><option>Abhanpur</option><option>Arang</option></select></div><div class="field"><label>PROPERTY TYPE</label><select id="type"><option>Any property type</option><option>Plot</option><option>House / Villa</option><option>Flat / Apartment</option><option>Industrial Land</option><option>Warehouse / Logistics Land</option><option>Agricultural Land</option></select></div><button id="searchBtn">SEARCH ↗</button></div></section>
