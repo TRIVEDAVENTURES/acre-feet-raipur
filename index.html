@@ -403,6 +403,29 @@ header.gold-header{height:92px;background:linear-gradient(100deg,#101719,#292321
  .showcase-card-copy .card-categories{gap:7px;margin:2px auto 14px;}
  .showcase-card-copy .card-categories span{font-size:13px;min-height:32px;padding:7px 10px;}
 }
+
+
+/* Premium metallic-gold finish for property category chips */
+.showcase-card-copy .card-categories span{
+  position:relative;
+  border:1px solid #e8c56d;
+  background:linear-gradient(145deg,rgba(29,27,21,.94),rgba(8,11,10,.82));
+  color:#fff1c9;
+  box-shadow:0 5px 16px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,239,190,.22),inset 0 -1px 0 rgba(181,132,42,.22);
+  text-shadow:0 1px 2px rgba(0,0,0,.75);
+  letter-spacing:.025em;
+}
+.showcase-card-copy .card-categories span::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border:1px solid rgba(255,231,168,.12);
+  border-radius:5px;
+  pointer-events:none;
+}
+@media(max-width:700px){
+ .showcase-card-copy .card-categories span{box-shadow:0 4px 12px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,239,190,.2);}
+}
 </style></head><body>
 <header class="gold-header"><div class="wrap gold-nav"><a class="gold-logo" href="#top"><span class="logo-mark">⌂</span><b>ACRE <i>&</i> FEET</b><small>R A I P U R</small></a><nav class="nav" id="nav"><a href="#top">Home</a><a href="/resale.html">Resale Property</a><a href="/commercial.html">Large Land Deals</a><a href="#owner">Sell Property Free</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav><a class="gold-phone" href="tel:+918319341274">☎ &nbsp;+91 83193 41274</a><button class="menu" id="menu" aria-label="Toggle menu">☰</button></div></header>
 <main id="top">
