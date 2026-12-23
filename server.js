@@ -100,6 +100,33 @@ app.get("/api/admin/enquiries",adminOnly,async(_req,res)=>{
   try{res.json((await db("SELECT e.*,p.title AS property_title FROM enquiries e LEFT JOIN properties p ON p.id=e.property_id ORDER BY e.created_at DESC")).rows);}
   catch{res.status(503).json({error:"Database unavailable"});}
 });
+async function queueHubLead(payload, externalId){
+  try {
+    await db("INSERT INTO hub_sync_outbox(external_id,payload) VALUES($1,$2::jsonb) ON CONFLICT(external_id) DO NOTHING",[String(externalId),JSON.stringify(payload)]);
+    void flushHubOutbox();
+  } catch (err) { console.error("Hub lead queue failed:",err.message); }
+}
+async function flushHubOutbox(){
+  if(!process.env.TRIVEDA_HUB_INGEST_URL || !process.env.TRIVEDA_HUB_INGEST_KEY || !pool) return;
+  try {
+    const pending=await db("SELECT id,external_id,payload FROM hub_sync_outbox WHERE status='pending' ORDER BY id LIMIT 20");
+    for(const item of pending.rows){
+      try {
+        const response=await fetch(process.env.TRIVEDA_HUB_INGEST_URL,{method:"POST",headers:{"Content-Type":"application/json","X-Integration-Key":process.env.TRIVEDA_HUB_INGEST_KEY},body:JSON.stringify({...item.payload,external_id:item.external_id})});
+        const body=await response.json().catch(()=>({}));
+        if(response.ok || response.status===409){
+          await db("UPDATE hub_sync_outbox SET status='synced',last_error='',synced_at=NOW() WHERE id=$1",[item.id]);
+        } else {
+          await db("UPDATE hub_sync_outbox SET attempts=attempts+1,last_error=$2 WHERE id=$1",[item.id,String(body.detail||body.error||("HTTP "+response.status)).slice(0,500)]);
+        }
+      } catch(err) {
+        await db("UPDATE hub_sync_outbox SET attempts=attempts+1,last_error=$2 WHERE id=$1",[item.id,String(err.message).slice(0,500)]);
+      }
+    }
+  } catch(err) { console.error("Hub sync worker failed:",err.message); }
+}
+setInterval(flushHubOutbox,30000).unref?.();
+
 app.post("/api/enquiries",async(req,res)=>{
   const p=req.body||{}, name=String(p.name||"").trim(), phone=String(p.phone||"").replace(/\D/g,"").slice(-10);
   if(!name||!/^[6-9]\d{9}$/.test(phone))return res.status(400).json({error:"A valid name and 10-digit mobile number are required"});
@@ -112,6 +139,7 @@ app.post("/api/enquiries",async(req,res)=>{
     const q=await db(`INSERT INTO enquiries(name,phone,email,requirement,property_id,budget,preferred_location,lead_type,source,campaign,land_size,purpose,fund_status,timeline,lead_score)
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id,lead_score`,
       [name,phone,String(p.email||""),String(p.requirement||""),p.property_id||null,budget,preferred_location,lead_type,source,campaign,land_size,purpose,fund_status,timeline,score]);
+    await queueHubLead({name,phone,source,campaign,notes:[requirement,budget&&("Budget: "+budget),preferred_location&&("Preferred location: "+preferred_location),land_size&&("Land size: "+land_size),purpose&&("Purpose: "+purpose),timeline&&("Timeline: "+timeline)].filter(Boolean).join(" | "),property_title:""}, "buyer:"+q.rows[0].id);
     res.status(201).json({ok:true,id:q.rows[0].id,lead_score:q.rows[0].lead_score});
   }catch{res.status(503).json({error:"Enquiry could not be saved"});}
 });
@@ -133,6 +161,7 @@ app.post("/api/owner-submissions",async(req,res)=>{
     const q=await db(`INSERT INTO owner_submissions(name,phone,location,property_category,area_size,expected_rate,map_link,media_links,property_details,source,lead_score)
     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id,lead_score`,
     [String(p.name).trim(),phone,String(p.location).trim(),String(p.property_category).trim(),String(p.area_size).trim(),String(p.expected_rate).trim(),p.map_link||"",p.media_links||"",p.property_details||"",String(p.source||"website").slice(0,100),15+(p.map_link?5:0)+(p.media_links?5:0)]);
+    await queueHubLead({name:String(p.name).trim(),phone,source:String(p.source||"website"),campaign:"Owner property submission",notes:["Owner property submission",String(p.property_category),String(p.location),String(p.area_size),String(p.expected_rate),String(p.property_details||"")].join(" | ")}, "owner:"+q.rows[0].id);
     res.status(201).json({ok:true,id:q.rows[0].id,lead_score:q.rows[0].lead_score});
   }catch{res.status(503).json({error:"Property submission could not be saved"});}
 });
@@ -153,6 +182,10 @@ app.patch("/api/admin/owner-submissions/:id",adminOnly,async(req,res)=>{
 });
 
 // CRM fields are added safely to the existing enquiry records (no lead data is replaced).
+async function ensureHubSyncSchema(){
+  await db("CREATE TABLE IF NOT EXISTS hub_sync_outbox(id BIGSERIAL PRIMARY KEY,external_id TEXT NOT NULL UNIQUE,payload JSONB NOT NULL,status TEXT NOT NULL DEFAULT 'pending',attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT NOT NULL DEFAULT '',created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),synced_at TIMESTAMPTZ)");
+  await db("CREATE INDEX IF NOT EXISTS hub_sync_pending_idx ON hub_sync_outbox(status,id)");
+}
 async function ensurePropertyMediaSchema(){await db("ALTER TABLE properties ADD COLUMN IF NOT EXISTS property_condition TEXT NOT NULL DEFAULT 'Resale'");await db("ALTER TABLE properties ADD COLUMN IF NOT EXISTS media JSONB NOT NULL DEFAULT '[]'::jsonb");}
 async function ensureCrmSchema(){
   await db(`ALTER TABLE enquiries
@@ -229,7 +262,7 @@ app.patch("/api/admin/crm/leads/:id",adminOnly,async(req,res)=>{
     res.json(q.rows[0]);
   }catch{res.status(503).json({error:"Could not update lead"});}
 });
-ensurePropertyMediaSchema().then(()=>ensureCrmSchema()).then(()=>app.listen(port,()=>console.log("ACRE & FEET API listening on",port))).catch(err=>{
+ensurePropertyMediaSchema().then(()=>ensureCrmSchema()).then(()=>ensureHubSyncSchema()).then(()=>app.listen(port,()=>{console.log("ACRE & FEET API listening on",port);void flushHubOutbox();})).catch(err=>{
   console.error("CRM schema setup failed:",err.message);
   app.listen(port,()=>console.log("ACRE & FEET API listening; CRM schema setup needs attention"));
 });
