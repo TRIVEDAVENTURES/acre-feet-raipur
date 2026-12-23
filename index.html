@@ -104,6 +104,36 @@ header.gold-header{height:92px;background:linear-gradient(100deg,#101719,#292321
 .owner{background:#211d17}.owner-form{background:#f6f1e6;color:#17130c}.foot{background:#080b0a}
 @media(max-width:1050px){.gold-logo{width:220px;min-width:180px}.gold-nav .nav{gap:13px}.gold-nav .nav a{font-size:11px}.gold-phone{font-size:11px;padding:12px}.gold-search-inner{grid-template-columns:1fr 1fr 1fr}.gold-search-inner>div:first-child{grid-column:1/-1}}
 @media(max-width:700px){header.gold-header{height:76px}.gold-logo{width:175px;min-width:160px}.gold-logo b{font-size:22px}.gold-logo small{font-size:8px}.gold-nav{gap:10px}.gold-nav .nav{display:none;position:absolute;top:76px;left:0;right:0;background:#171a19;padding:20px 5%;flex-direction:column;border-bottom:1px solid #9e7e42}.gold-nav .nav.open{display:flex}.gold-phone{display:none}.gold-nav .menu{display:block;color:#e9bd58;margin-left:auto}.showcase-hero{padding-top:25px}.showcase-kicker{font-size:9px;letter-spacing:.2em}.showcase-kicker:before,.showcase-kicker:after{width:18px;margin:0 7px}.showcase-content>h1{font-size:clamp(36px,10vw,58px)}.showcase-content>p{font-size:14px}.showcase-locations{font-size:10px;padding:8px 12px;line-height:1.6}.showcase-cards{grid-template-columns:1fr;gap:15px;margin:24px 0}.showcase-card{height:300px;border-radius:15px}.showcase-card-copy h2{font-size:34px}.showcase-card-copy p{font-size:13px}.showcase-card-copy>b{font-size:12px;padding:11px 16px}.showcase-actions{display:grid;grid-template-columns:1fr;gap:12px}.showcase-actions>a{width:100%;min-height:72px}.showcase-actions b{font-size:17px}.showcase-actions small{font-size:11px}.trust-grid{grid-template-columns:1fr 1fr;gap:18px}.trust-grid>div{padding:0 8px;border:0}.trust-grid span{font-size:29px}.trust-grid b{font-size:12px}.trust-grid small{font-size:10px}.gold-search-inner{grid-template-columns:1fr 1fr}.gold-search-inner>div:first-child{grid-column:1/-1}.gold-search button{grid-column:1/-1}.category-grid{grid-template-columns:1fr;grid-template-rows:300px 240px 240px}.cat:first-child{grid-row:auto}}
+
+/* Responsive headline alignment: desktop one-line, mobile scaled to fit */
+.showcase-content>h1{
+  display:block;
+  width:100%;
+  white-space:nowrap;
+  text-align:center;
+  font-size:clamp(34px,6.1vw,76px);
+  line-height:1.08;
+  letter-spacing:0;
+  font-kerning:normal;
+}
+.showcase-content>h1 span{
+  display:inline-block;
+  margin:0 .10em;
+  vertical-align:baseline;
+}
+.showcase-content{min-width:0}
+@media(max-width:700px){
+  .showcase-content>h1{
+    font-size:clamp(23px,8.1vw,42px);
+    letter-spacing:-.015em;
+    line-height:1.12;
+  }
+  .showcase-content>h1 span{margin:0 .055em}
+}
+@media(max-width:360px){
+  .showcase-content>h1{font-size:clamp(21px,7.6vw,27px)}
+}
+
 </style></head><body>
 <header class="gold-header"><div class="wrap gold-nav"><a class="gold-logo" href="#top"><span class="logo-mark">⌂</span><b>ACRE <i>&</i> FEET</b><small>R A I P U R</small></a><nav class="nav" id="nav"><a href="#top">Home</a><a href="/resale.html">Resale Property</a><a href="/commercial.html">Large Land Deals</a><a href="#owner">Sell Property Free</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav><a class="gold-phone" href="tel:+918319341274">☎ &nbsp;+91 83193 41274</a><button class="menu" id="menu" aria-label="Toggle menu">☰</button></div></header>
 <main id="top">
