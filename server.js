@@ -103,7 +103,7 @@ app.get("/api/property-options",async(_req,res)=>{
   }catch{res.status(503).json({error:"Property options are temporarily unavailable"});}
 });
 app.get("/api/properties/:id",async(req,res)=>{
-  try{const q=await db("SELECT id,title,location,property_type,property_condition,media,land_size,area_value,area_unit,price,price_unit,image_url,description,featured,created_at,updated_at FROM properties WHERE id=$1 AND status='published'",[req.params.id]);if(!q.rowCount)return res.status(404).json({error:"Property not found"});res.json(q.rows[0]);}
+  try{const q=await db("SELECT id,title,location,property_type,property_condition,media,land_size,area_value,area_unit,price,price_unit,image_url,video_url,description,featured,created_at,updated_at FROM properties WHERE id=$1 AND status='published'",[req.params.id]);if(!q.rowCount)return res.status(404).json({error:"Property not found"});res.json(q.rows[0]);}
   catch{res.status(503).json({error:"Property details are temporarily unavailable"});}
 });
 app.get("/api/admin/properties",adminOnly,async(_req,res)=>{
@@ -113,17 +113,17 @@ app.post("/api/admin/properties",adminOnly,async(req,res)=>{
   const p=req.body||{};
   if(!p.title||!p.location||!p.property_type) return res.status(400).json({error:"Title, location and property type are required"});
   try{
-    const q=await db(`INSERT INTO properties(title,location,property_type,property_condition,media,land_size,area_value,area_unit,price,price_unit,image_url,description,status,featured)
-    VALUES($1,$2,$3,$4,$5::jsonb,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING *`,
-    [p.title,p.location,p.property_type,p.property_condition==="New"?"New":"Resale",JSON.stringify(Array.isArray(p.media)?p.media:[]),p.land_size||"",p.area_value||null,p.area_unit||"sq.ft.",p.price||null,p.price_unit||"total",p.image_url||"",p.description||"",p.status||"draft",!!p.featured]);
+    const q=await db(`INSERT INTO properties(title,location,property_type,property_condition,media,land_size,area_value,area_unit,price,price_unit,image_url,video_url,description,status,featured)
+    VALUES($1,$2,$3,$4,$5::jsonb,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING *`,
+    [p.title,p.location,p.property_type,p.property_condition==="New"?"New":"Resale",JSON.stringify(Array.isArray(p.media)?p.media:[]),p.land_size||"",p.area_value||null,p.area_unit||"sq.ft.",p.price||null,p.price_unit||"total",p.image_url||"",p.video_url||"",p.description||"",p.status||"draft",!!p.featured]);
     res.status(201).json(q.rows[0]);
   }catch{res.status(503).json({error:"Could not save property"});}
 });
 app.put("/api/admin/properties/:id",adminOnly,async(req,res)=>{
   const p=req.body||{};
   try{
-    const q=await db(`UPDATE properties SET title=$1,location=$2,property_type=$3,property_condition=$4,media=$5::jsonb,land_size=$6,area_value=$7,area_unit=$8,price=$9,price_unit=$10,image_url=$11,description=$12,status=$13,featured=$14,updated_at=NOW() WHERE id=$15 RETURNING *`,
-    [p.title,p.location,p.property_type,p.property_condition==="New"?"New":"Resale",JSON.stringify(Array.isArray(p.media)?p.media:[]),p.land_size||"",p.area_value||null,p.area_unit||"sq.ft.",p.price||null,p.price_unit||"total",p.image_url||"",p.description||"",p.status||"draft",!!p.featured,req.params.id]);
+    const q=await db(`UPDATE properties SET title=$1,location=$2,property_type=$3,property_condition=$4,media=$5::jsonb,land_size=$6,area_value=$7,area_unit=$8,price=$9,price_unit=$10,image_url=$11,video_url=$12,description=$13,status=$14,featured=$15,updated_at=NOW() WHERE id=$16 RETURNING *`,
+    [p.title,p.location,p.property_type,p.property_condition==="New"?"New":"Resale",JSON.stringify(Array.isArray(p.media)?p.media:[]),p.land_size||"",p.area_value||null,p.area_unit||"sq.ft.",p.price||null,p.price_unit||"total",p.image_url||"",p.video_url||"",p.description||"",p.status||"draft",!!p.featured,req.params.id]);
     if(!q.rowCount)return res.status(404).json({error:"Property not found"});res.json(q.rows[0]);
   }catch{res.status(503).json({error:"Could not update property"});}
 });
@@ -221,7 +221,7 @@ async function ensureHubSyncSchema(){
   await db("CREATE TABLE IF NOT EXISTS hub_sync_outbox(id BIGSERIAL PRIMARY KEY,external_id TEXT NOT NULL UNIQUE,payload JSONB NOT NULL,status TEXT NOT NULL DEFAULT 'pending',attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT NOT NULL DEFAULT '',created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),synced_at TIMESTAMPTZ)");
   await db("CREATE INDEX IF NOT EXISTS hub_sync_pending_idx ON hub_sync_outbox(status,id)");
 }
-async function ensurePropertyMediaSchema(){await db("ALTER TABLE properties ADD COLUMN IF NOT EXISTS property_condition TEXT NOT NULL DEFAULT 'Resale'");await db("ALTER TABLE properties ADD COLUMN IF NOT EXISTS media JSONB NOT NULL DEFAULT '[]'::jsonb");}
+async function ensurePropertyMediaSchema(){await db("ALTER TABLE properties ADD COLUMN IF NOT EXISTS property_condition TEXT NOT NULL DEFAULT 'Resale'");await db("ALTER TABLE properties ADD COLUMN IF NOT EXISTS media JSONB NOT NULL DEFAULT '[]'::jsonb");await db("ALTER TABLE properties ADD COLUMN IF NOT EXISTS video_url TEXT NOT NULL DEFAULT ''");}
 async function ensureCrmSchema(){
   await db(`ALTER TABLE enquiries
     ADD COLUMN IF NOT EXISTS assigned_to TEXT NOT NULL DEFAULT '',
