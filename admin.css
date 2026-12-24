@@ -318,3 +318,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
  .password-form label:first-child,.password-form .actions{grid-column:auto}
  .password-form .actions button{width:100%;min-height:46px}
 }
+
+
+/* Remember-device checkbox on the sign-in form */
+#loginForm .remember-device{display:flex;flex-direction:row;align-items:center;gap:10px;margin:13px 0 17px;color:#c6c0ad;font:500 11px 'DM Sans',sans-serif;letter-spacing:0;text-transform:none}
+#loginForm .remember-device input{width:16px;height:16px;min-height:16px;margin:0;accent-color:#d8b978;flex:0 0 auto}
