@@ -272,3 +272,31 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
  .admin-brand small{font-size:6px;letter-spacing:.4em}
  .admin-header .back{font-size:9px;padding:8px}
 }
+
+
+/* Correct the brand anchor itself (legacy header selector was styling it as a badge) */
+.admin-header>a.admin-brand{
+ width:100%;height:auto;min-width:0;max-width:230px;min-height:0;
+ display:grid;grid-template-columns:1fr;align-content:center;justify-items:center;
+ padding:0;margin:0;border:0;border-radius:0;background:transparent;
+ color:#fff;box-shadow:none;overflow:visible;text-decoration:none;
+}
+.admin-header>a.admin-brand:hover{transform:none;filter:none;box-shadow:none}
+.admin-header>a.admin-brand .admin-brand-mark{
+ display:block;width:auto;height:auto;min-height:0;padding:0;margin:0;
+ background:transparent;border:0;border-radius:0;box-shadow:none;
+ color:var(--gold);font:400 25px Georgia,serif;line-height:1.05;
+}
+.admin-header>a.admin-brand b{display:block;margin:0;padding:0;font:700 25px Georgia,serif;letter-spacing:0;line-height:1.12}
+.admin-header>a.admin-brand small{display:block;margin:5px 0 0;padding:0;font:700 8px 'DM Sans',sans-serif;letter-spacing:.48em;line-height:1.2;color:var(--gold)}
+@media(max-width:700px){
+ .admin-header>a.admin-brand{position:static;left:auto;transform:none;justify-self:start;max-width:190px;width:100%;text-align:left}
+ .admin-header>a.admin-brand .admin-brand-mark{font-size:21px;text-align:left}
+ .admin-header>a.admin-brand b{font-size:20px;text-align:left}
+ .admin-header>a.admin-brand small{font-size:7px;letter-spacing:.4em;text-align:left}
+}
+@media(max-width:390px){
+ .admin-header>a.admin-brand{max-width:165px}
+ .admin-header>a.admin-brand b{font-size:18px}
+ .admin-header>a.admin-brand small{font-size:6px;letter-spacing:.36em}
+}
