@@ -57,7 +57,7 @@ app.post("/api/admin/login",async(req,res)=>{
     const record=await readAdminPassword(),password=String(req.body?.password||"");
     const valid=record?verifyStoredPassword(password,record):!!process.env.ADMIN_PASSWORD&&safeEqual(password,process.env.ADMIN_PASSWORD);
     if(!valid)return res.status(401).json({error:"Incorrect password"});
-    req.session={admin:true};res.json({ok:true});
+    req.session={admin:true};req.sessionOptions.maxAge=req.body?.remember_device===true?30*24*60*60*1000:8*60*60*1000;res.json({ok:true,remembered:req.body?.remember_device===true});
   }catch{return res.status(503).json({error:"Password service unavailable. Please try again."});}
 });
 app.post("/api/admin/change-password",adminOnly,async(req,res)=>{
