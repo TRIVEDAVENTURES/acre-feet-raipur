@@ -67,6 +67,12 @@ app.get("/api/properties",async(req,res)=>{
     res.json(result.rows);
   } catch {res.status(503).json({error:"Listings are temporarily unavailable"});}
 });
+app.get("/api/property-options",async(_req,res)=>{
+  try{
+    const q=await db("SELECT DISTINCT TRIM(location) AS location,TRIM(property_type) AS property_type FROM properties WHERE status='published' AND COALESCE(TRIM(location),'')<>'' AND COALESCE(TRIM(property_type),'')<>'' ORDER BY TRIM(location),TRIM(property_type)");
+    res.json(q.rows);
+  }catch{res.status(503).json({error:"Property options are temporarily unavailable"});}
+});
 app.get("/api/properties/:id",async(req,res)=>{
   try{const q=await db("SELECT id,title,location,property_type,property_condition,media,land_size,area_value,area_unit,price,price_unit,image_url,description,featured,created_at,updated_at FROM properties WHERE id=$1 AND status='published'",[req.params.id]);if(!q.rowCount)return res.status(404).json({error:"Property not found"});res.json(q.rows[0]);}
   catch{res.status(503).json({error:"Property details are temporarily unavailable"});}
