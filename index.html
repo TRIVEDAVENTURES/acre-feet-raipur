@@ -660,7 +660,7 @@ a,button,select,input{touch-action:manipulation}
 <script>
 const API='https://acre-feet-raipur-api.onrender.com';let activeMarket='resale';const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=(v,u)=>v?'₹'+Number(v).toLocaleString('en-IN')+(u&&u!=='total'?' / '+esc(u):''):'Price on request';
 $('menu').onclick=()=>{$('nav').classList.toggle('open');$('menu').textContent=$('nav').classList.contains('open')?'×':'☰'};$('nav').querySelectorAll('a').forEach(a=>a.onclick=()=>$('nav').classList.remove('open'));
-function categoryForType(t){t=String(t||'').toLowerCase();if(/agricultur|farm|orchard/.test(t))return 'agriculture';if(/commercial|industrial|warehouse|large land/.test(t))return 'commercial';return 'resale'}
+function categoryForType(t){t=String(t||'').toLowerCase();if(/agricultur|farm|orchard/.test(t))return 'agriculture';if(/resale.*commercial|commercial.*resale/.test(t))return 'resale';if(/commercial|industrial|warehouse|large land/.test(t))return 'commercial';return 'resale'}
 function displayType(t){t=String(t||'').trim();const x=t.toLowerCase();if(/flat|apartment/.test(x))return 'Flat / Apartment';if(/independent house|house|villa/.test(x))return 'Independent House';if(/plot/.test(x))return 'Plot';if(/commercial/.test(x))return 'Commercial Property';if(/industrial/.test(x))return 'Industrial Land';if(/warehouse|logistics/.test(x))return 'Warehouse / Logistics Land';if(/agricultur|farm|orchard/.test(x))return 'Agricultural Land';return t}
 let propertyOptions=[];
 function updatePropertyFilters(){
