@@ -92,7 +92,7 @@ app.get("/api/properties",async(req,res)=>{
     if(req.query.areaUnit){values.push(String(req.query.areaUnit));where.push("area_unit = $"+values.length);}
     const sorts={newest:"created_at DESC",price_asc:"price ASC NULLS LAST",price_desc:"price DESC NULLS LAST",area_desc:"area_value DESC NULLS LAST"};
     const order=sorts[req.query.sort]||"featured DESC,created_at DESC";
-    const result=await db("SELECT id,title,location,property_type,property_condition,media,land_size,area_value,area_unit,price,price_unit,image_url,description,featured FROM properties WHERE "+where.join(" AND ")+" ORDER BY "+order+" LIMIT 60",values);
+    const result=await db("SELECT id,title,location,property_type,property_condition,media,land_size,area_value,area_unit,price,price_unit,image_url,video_url,description,featured FROM properties WHERE "+where.join(" AND ")+" ORDER BY "+order+" LIMIT 60",values);
     res.json(result.rows);
   } catch {res.status(503).json({error:"Listings are temporarily unavailable"});}
 });
