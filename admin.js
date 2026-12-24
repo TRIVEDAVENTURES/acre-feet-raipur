@@ -67,3 +67,22 @@ $("#crmTasks").addEventListener("click",async e=>{
  catch(err){$("#crmMessage").textContent=err.message;b.disabled=false;b.textContent="Save updates";}
 });
 $("#refreshOwners").onclick=loadOwners;check();
+
+
+// Admin password settings
+$("#openPasswordPanel").onclick=()=>{$("#passwordPanel").hidden=false;$("#passwordMessage").textContent="";$("#passwordForm").reset();$("#passwordPanel").scrollIntoView({behavior:"smooth",block:"start"});};
+$("#closePasswordPanel").onclick=()=>{$("#passwordPanel").hidden=true;};
+$("#passwordForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const f=e.currentTarget,data=Object.fromEntries(new FormData(f));
+ const submit=f.querySelector("button[type=submit]"),message=$("#passwordMessage");
+ if(data.new_password!==data.confirm_password){message.textContent="New password and confirmation do not match.";return;}
+ if(data.new_password.length<8){message.textContent="Use at least 8 characters for the new password.";return;}
+ submit.disabled=true;submit.textContent="Updating…";message.textContent="";
+ try{
+  const result=await api("/api/admin/change-password",{method:"POST",body:JSON.stringify(data)});
+  message.textContent=result.message||"Password changed successfully.";
+  f.reset();
+ }catch(err){message.textContent=err.message;}
+ finally{submit.disabled=false;submit.textContent="Update password";}
+});
