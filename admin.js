@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), api=async(url,options={})=>{const r=await 
 const login=$("#login"),dashboard=$("#dashboard"),form=$("#propertyForm");let sourceOwnerId=null,selectedMedia=[];
 function showAdmin(){login.hidden=true;dashboard.hidden=false;loadOverview();}
 async function check(){try{await api("/api/admin/me");showAdmin();}catch{}}
-$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();try{await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:new FormData(e.currentTarget).get("password")})});$("#loginMessage").textContent="Signed in.";showAdmin();}catch(err){$("#loginMessage").textContent=err.message;}});
+$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();try{await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:new FormData(e.currentTarget).get("password"),remember_device:new FormData(e.currentTarget).get("remember_device")==="yes"})});$("#loginMessage").textContent="Signed in.";showAdmin();}catch(err){$("#loginMessage").textContent=err.message;}});
 $("#logout").onclick=async()=>{await api("/api/admin/logout",{method:"POST"});location.reload();};
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["overview","properties","enquiries","followups","visits","owners","crm","reports"].forEach(id=>{const el=$("#"+id);if(el)el.hidden=b.dataset.tab!==id;});const actions={overview:loadOverview,properties:loadProperties,enquiries:loadEnquiries,followups:loadFollowups,visits:loadVisits,owners:loadOwners,crm:loadCrm,reports:loadReports};actions[b.dataset.tab]?.();});
 
