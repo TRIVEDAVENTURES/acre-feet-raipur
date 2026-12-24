@@ -574,6 +574,33 @@ a,button,select,input{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Category discovery cards: three balanced desktop cards, stacked on phones */
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(390px,auto);gap:16px}
+.category-grid .cat{height:390px;min-width:0;border:1px solid #b18b4b;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.category-grid .cat:first-child{grid-row:auto}
+.category-grid .cat>img{transition:transform .65s,filter .4s}
+.category-grid .cat:hover>img{transform:scale(1.045);filter:brightness(.82) saturate(.9)}
+.category-grid .cat-info{left:22px;right:22px;bottom:22px}
+.category-grid .cat-info h3{font-size:clamp(25px,2.4vw,35px);line-height:1.04}
+.category-grid .cat-info p{min-height:42px;font-size:11px}
+.category-grid .cat-info .cat-cta{min-height:42px;align-items:center;justify-content:center}
+@media(min-width:701px) and (max-width:1050px){
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:330px 330px}
+ .category-grid .cat{height:330px}
+ .category-grid .cat:last-child{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .section#markets{padding-top:58px;padding-bottom:58px}
+ .section#markets .section-top h2{font-size:clamp(38px,9.5vw,50px)}
+ .category-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:13px}
+ .category-grid .cat{height:285px;min-height:285px}
+ .category-grid .cat-info{left:18px;right:18px;bottom:18px}
+ .category-grid .cat-info h3{font-size:29px}
+ .category-grid .cat-info p{min-height:0}
+}
+@media(max-width:380px){.category-grid .cat{height:270px;min-height:270px}.category-grid .cat-info h3{font-size:26px}}
+
 </style></head><body>
 <header class="gold-header"><div class="wrap gold-nav"><a class="gold-logo" href="#top"><span class="logo-mark">⌂</span><b>ACRE <i>&</i> FEET</b><small>R A I P U R</small></a><nav class="nav" id="nav"><a href="#top">Home</a><a href="/resale.html">Resale Property</a><a href="/commercial.html">Large Land Deals</a><a href="#owner">Sell Property Free</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav><a class="gold-phone" href="tel:+918319341274">☎ &nbsp;+91 83193 41274</a><button class="menu" id="menu" aria-label="Toggle menu">☰</button></div></header>
 <main id="top">
