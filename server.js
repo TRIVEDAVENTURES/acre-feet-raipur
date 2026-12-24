@@ -3,7 +3,7 @@ import helmet from "helmet";
 import cors from "cors";
 import cookieSession from "cookie-session";
 import pg from "pg";
-import { timingSafeEqual, createHash } from "node:crypto";
+import { timingSafeEqual, createHash, randomBytes, scryptSync } from "node:crypto";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -40,10 +40,39 @@ app.get("/api/health", async (_req,res) => {
   try { if (!pool) return res.status(503).json({ok:false,database:"not configured"}); await db("SELECT 1"); res.json({ok:true,database:"connected"}); }
   catch { res.status(503).json({ok:false,database:"unavailable"}); }
 });
-app.post("/api/admin/login",(req,res)=>{
-  if (!process.env.ADMIN_PASSWORD || !process.env.SESSION_SECRET) return res.status(503).json({error:"Admin credentials are not configured"});
-  if (!safeEqual(req.body?.password || "",process.env.ADMIN_PASSWORD)) return res.status(401).json({error:"Incorrect password"});
-  req.session={admin:true}; res.json({ok:true});
+async function readAdminPassword(){
+  await db("CREATE TABLE IF NOT EXISTS admin_credentials (id SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id=1), password_hash TEXT NOT NULL, password_salt TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
+  const q=await db("SELECT password_hash,password_salt FROM admin_credentials WHERE id=1");
+  return q.rows[0]||null;
+}
+function verifyStoredPassword(password,record){
+  if(!record)return false;
+  const actual=scryptSync(String(password),Buffer.from(record.password_salt,"hex"),64);
+  const expected=Buffer.from(record.password_hash,"hex");
+  return actual.length===expected.length&&timingSafeEqual(actual,expected);
+}
+app.post("/api/admin/login",async(req,res)=>{
+  if (!process.env.SESSION_SECRET) return res.status(503).json({error:"Admin credentials are not configured"});
+  try{
+    const record=await readAdminPassword(),password=String(req.body?.password||"");
+    const valid=record?verifyStoredPassword(password,record):!!process.env.ADMIN_PASSWORD&&safeEqual(password,process.env.ADMIN_PASSWORD);
+    if(!valid)return res.status(401).json({error:"Incorrect password"});
+    req.session={admin:true};res.json({ok:true});
+  }catch{return res.status(503).json({error:"Password service unavailable. Please try again."});}
+});
+app.post("/api/admin/change-password",adminOnly,async(req,res)=>{
+  const current=String(req.body?.current_password||""),next=String(req.body?.new_password||"");
+  if(next.length<8||next.length>128)return res.status(400).json({error:"New password must be 8–128 characters long"});
+  if(next!==String(req.body?.confirm_password||""))return res.status(400).json({error:"New password and confirmation do not match"});
+  try{
+    const record=await readAdminPassword();
+    const valid=record?verifyStoredPassword(current,record):!!process.env.ADMIN_PASSWORD&&safeEqual(current,process.env.ADMIN_PASSWORD);
+    if(!valid)return res.status(401).json({error:"Current password is incorrect"});
+    if(current===next)return res.status(400).json({error:"New password must be different from current password"});
+    const salt=randomBytes(16),hash=scryptSync(next,salt,64);
+    await db("INSERT INTO admin_credentials(id,password_hash,password_salt,updated_at) VALUES(1,$1,$2,NOW()) ON CONFLICT(id) DO UPDATE SET password_hash=EXCLUDED.password_hash,password_salt=EXCLUDED.password_salt,updated_at=NOW()",[hash.toString("hex"),salt.toString("hex")]);
+    res.json({ok:true,message:"Password changed successfully. Use the new password next time you sign in."});
+  }catch{return res.status(503).json({error:"Could not change password. Please try again."});}
 });
 app.post("/api/admin/logout",(req,res)=>{req.session=null;res.json({ok:true});});
 app.get("/api/admin/me",adminOnly,(_req,res)=>res.json({authenticated:true}));
