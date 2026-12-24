@@ -181,3 +181,69 @@ button:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible
 .task-record a{color:#d8b978;text-decoration:none;font-size:11px;font-weight:700}
 @media(max-width:900px){.workspace{grid-template-columns:1fr}.sidebar{position:static;min-height:0;padding:9px}.side-label,.side-note{display:none}.side-nav{flex-direction:row;overflow-x:auto;gap:4px}.side-nav .tab{width:auto;white-space:nowrap;flex:0 0 auto;padding:11px}.main-content>.panel{min-height:0}.overview-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.overview-bottom{grid-template-columns:1fr}.overview-metric{padding:14px;min-height:100px}.overview-metric b{font-size:26px}.task-record .record-actions{width:100%}}
+
+/* Match the ACRE & FEET homepage gold identity */
+:root{--gold:#e9bd58;--gold-deep:#9d7b3e;--admin-bg:#101211;--admin-panel:#1c1c19;--admin-panel-2:#24231f;--admin-text:#f8f2df;--admin-muted:#c6bdab;--admin-line:#5b5038}
+body{background:radial-gradient(ellipse at 50% -20%,#29251c 0,transparent 42%),var(--admin-bg);color:var(--admin-text);font-family:'DM Sans',sans-serif}
+.shell{max-width:1440px;padding:20px clamp(14px,3vw,42px) 54px}
+.admin-header{height:88px;margin:0 0 30px;padding:0 4px;display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--gold-deep);background:linear-gradient(100deg,#101719,#292321)}
+.admin-brand{width:230px;min-width:180px;display:grid;grid-template-columns:1fr;line-height:1;text-align:center;color:#fff;text-decoration:none}
+.admin-brand-mark{font-size:23px;color:var(--gold);height:25px}
+.admin-brand b{font:700 26px Georgia,serif;letter-spacing:.01em}
+.admin-brand i{color:var(--gold);font-style:normal}
+.admin-brand small{font:700 9px 'DM Sans';letter-spacing:.58em;color:var(--gold);margin:7px 0 0 5px}
+.header-caption{margin-left:auto;color:#bdb29b;font-size:9px;font-weight:700;letter-spacing:.2em}
+.admin-header .back{margin-left:0;border:1px solid var(--gold-deep);border-radius:10px;padding:12px 15px;color:#fff;font-weight:700}
+.intro{padding:0 4px 5px}
+.intro h1{font-family:Georgia,serif;font-weight:700;letter-spacing:-.035em;color:#f8edcf}
+.kicker{color:var(--gold);font-family:'DM Sans',sans-serif}
+h2,h3{font-family:'DM Sans',sans-serif}
+.panel{background:linear-gradient(145deg,#22231f,#171916);border:1px solid rgba(233,189,88,.26);border-radius:18px;box-shadow:0 18px 55px #0005}
+.sidebar{background:linear-gradient(160deg,#211f1a,#151714);border-color:rgba(233,189,88,.32);border-radius:16px}
+.side-nav .tab.active{background:linear-gradient(100deg,rgba(233,189,88,.2),rgba(233,189,88,.07));color:#ffe2a0;box-shadow:inset 2px 0 var(--gold)}
+.side-nav .tab span{color:var(--gold)}
+button{background:linear-gradient(110deg,#f6d27b,#d99d31);color:#17130c;border:1px solid #f2cf79;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:800}
+button:hover{filter:brightness(1.06)}
+.quiet,.tab{background:#24231f;color:#eee6d4;border:1px solid rgba(233,189,88,.25)}
+.tab.active{background:linear-gradient(110deg,#f6d27b,#d99d31);color:#17130c}
+input,select,textarea{background:#111513;color:#f8f2df;border:1px solid #5b5038;border-radius:9px;font-family:'DM Sans',sans-serif}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.overview-metric,.crm-metric{background:linear-gradient(145deg,#29261e,#191b18);border-color:rgba(233,189,88,.3)}
+.overview-metric b,.crm-metric b{color:#f2ce7c}
+.overview-block,.report-stages,.crm-stages{background:#171916;border-color:rgba(233,189,88,.23)}
+.record,.task-record,.crm-lead{background:linear-gradient(145deg,#24231f,#191b18);border-color:rgba(233,189,88,.22);border-radius:12px}
+.record b,.crm-lead-head b{color:#fff2d3}
+.record p,.crm-lead-head p{color:#c6bdab}
+.crm-stage-tag{background:#3a2d18;border-color:#a9843d;color:#f5d68e}
+.message{color:#e9bd58}
+.foot{color:#9c927e}
+#propertyForm{background:#171916;border-color:rgba(233,189,88,.24)}
+#propertyForm input,#propertyForm select,#propertyForm textarea{background:#101412}
+.media-chip{background:#29251d;border-color:#a9843d;color:#f5dfac}
+.workspace{gap:18px}
+@media(max-width:900px){.shell{padding:15px 14px 40px}.admin-header{height:76px;margin-bottom:22px}.workspace{gap:12px}.sidebar{padding:7px;background:#1a1b18}.side-nav{scrollbar-width:thin}.side-nav .tab{min-height:42px}}
+@media(max-width:700px){
+ .admin-header{height:76px;position:relative;justify-content:space-between;gap:6px;padding:0 4px}
+ .admin-brand{position:absolute;left:50%;transform:translateX(-50%);width:205px;min-width:0}
+ .admin-brand b{font-size:22px}.admin-brand-mark{font-size:19px;height:21px}.admin-brand small{font-size:8px;letter-spacing:.52em;margin-top:6px}
+ .header-caption{display:none}
+ .admin-header .back{margin-left:auto;padding:9px 10px;font-size:10px;position:relative;z-index:2}
+ .intro{align-items:flex-start;gap:10px}.intro h1{font-size:36px}
+ .sidebar{overflow:hidden}.side-nav{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding-bottom:3px}
+ .side-nav .tab{flex:0 0 auto;width:auto;min-height:43px;scroll-snap-align:start;padding:10px 12px;font-size:10px}
+ .side-nav .tab span{font-size:14px;width:auto}
+ .main-content>.panel{padding:15px;border-radius:14px}
+ .panel-head{align-items:flex-start;flex-wrap:wrap}
+ .panel-head>button{min-height:40px}
+ .overview-metrics,.crm-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .overview-metric{padding:13px;min-height:96px}.overview-metric b{font-size:25px}
+ .record{align-items:flex-start;flex-direction:column;gap:12px}
+ .record-actions{width:100%}.record-actions button{min-height:40px}
+ .crm-lead{padding:14px}.crm-edit-grid{grid-template-columns:1fr}
+ #propertyForm{padding:14px}.fields,#propertyForm .fields{grid-template-columns:1fr;gap:14px}
+ .wide,#propertyForm .wide,.crm-wide{grid-column:auto}
+ .actions{flex-wrap:wrap}.actions button{flex:1;min-height:44px}
+ input,select,textarea{min-height:44px;font-size:16px}
+ button{min-height:42px}
+}
+@media(max-width:390px){.admin-brand{width:178px}.admin-brand b{font-size:19px}.admin-header .back{font-size:9px;padding:8px}.side-nav .tab{padding:9px 10px}.overview-metric span{font-size:7px}}
