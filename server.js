@@ -139,7 +139,7 @@ app.post("/api/enquiries",async(req,res)=>{
     const q=await db(`INSERT INTO enquiries(name,phone,email,requirement,property_id,budget,preferred_location,lead_type,source,campaign,land_size,purpose,fund_status,timeline,lead_score)
       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id,lead_score`,
       [name,phone,String(p.email||""),String(p.requirement||""),p.property_id||null,budget,preferred_location,lead_type,source,campaign,land_size,purpose,fund_status,timeline,score]);
-    await queueHubLead({name,phone,source,campaign,notes:[requirement,budget&&("Budget: "+budget),preferred_location&&("Preferred location: "+preferred_location),land_size&&("Land size: "+land_size),purpose&&("Purpose: "+purpose),timeline&&("Timeline: "+timeline)].filter(Boolean).join(" | "),property_title:""}, "buyer:"+q.rows[0].id);
+    await queueHubLead({name,phone,source,campaign,notes:[p.requirement,budget&&("Budget: "+budget),preferred_location&&("Preferred location: "+preferred_location),land_size&&("Land size: "+land_size),purpose&&("Purpose: "+purpose),timeline&&("Timeline: "+timeline)].filter(Boolean).join(" | "),property_title:""}, "buyer:"+q.rows[0].id);
     res.status(201).json({ok:true,id:q.rows[0].id,lead_score:q.rows[0].lead_score});
   }catch{res.status(503).json({error:"Enquiry could not be saved"});}
 });
