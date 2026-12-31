@@ -722,6 +722,29 @@ a,button,select,input{touch-action:manipulation}
 @media(max-width:700px){.listings{padding:54px 0}.listing-head{display:block}.listing-head p{margin-top:14px}.smart-toolbar{grid-template-columns:1fr 1fr;padding:13px;gap:10px}.smart-toolbar .smart-query{grid-column:1/-1}.smart-toolbar label span{font-size:8px}.smart-toolbar input,.smart-toolbar select{height:44px;font-size:11px}.smart-toolbar button{grid-column:1/-1}.trust-strip{padding:18px 0}.trust-grid{row-gap:20px}.trust-grid>div{align-items:flex-start;gap:10px}.trust-grid span{font-size:25px}.trust-grid b{font-size:11px}.trust-grid small{font-size:9px}.value-band,.section,.owner{padding:54px 0}.why-list div{padding:13px}.step{min-height:0}.owner-form{padding:19px}.foot-row{align-items:flex-start}.foot-links{gap:14px;line-height:1.8}}
 @media(max-width:390px){.smart-toolbar{grid-template-columns:1fr}.smart-toolbar .smart-query,.smart-toolbar button{grid-column:1}.discovery-heading h2{font-size:30px}}
 
+/* Compact mobile property finder: clean cards, less scrolling */
+@media(max-width:700px){
+ #property-search.discovery-search{padding:38px 0 42px!important}
+ #property-search .discovery-inner{width:calc(100% - 36px)!important;max-width:none!important}
+ #property-search .discovery-heading{margin-bottom:25px!important}
+ #property-search .discovery-heading h2{font-size:clamp(31px,8.5vw,38px)!important;line-height:1.08!important;margin:13px 0 9px!important}
+ #property-search .discovery-heading p{font-size:13px!important;line-height:1.55!important;max-width:340px}
+ #property-search .discovery-category-head{gap:9px!important;margin-bottom:12px!important}
+ #property-search .discovery-category-head>b{font-size:10px!important;letter-spacing:.09em!important;max-width:190px}
+ #property-search .discovery-category-head>small{font-size:7px!important;letter-spacing:.1em!important;max-width:92px;text-align:right}
+ #property-search .discovery-categories{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important}
+ #property-search .discovery-category{width:100%!important;max-width:none!important;min-height:68px!important;height:68px!important;padding:10px 13px!important;gap:13px!important;border-radius:10px!important}
+ #property-search .discovery-category-icon{width:42px!important;height:42px!important;flex:0 0 42px!important;font-size:22px!important}
+ #property-search .discovery-category>span:nth-child(2){display:flex!important;flex:1!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;min-width:0!important}
+ #property-search .discovery-category b{font-size:15px!important;line-height:1.2!important;letter-spacing:0!important}
+ #property-search .discovery-category small{font-size:11px!important;line-height:1.2!important;letter-spacing:0!important;white-space:nowrap!important}
+ #property-search .discovery-category>i{font-size:17px!important}
+ #property-search .discovery-filters{margin-top:15px!important;padding:14px!important;gap:13px!important;border-radius:12px!important}
+ #property-search .discovery-field{gap:7px!important}
+ #property-search .discovery-field>span{font-size:9px!important}
+ #property-search .discovery-field select{height:48px!important;font-size:13px!important}
+ #property-search .discovery-submit{height:50px!important;min-height:50px!important;font-size:11px!important;letter-spacing:.08em!important}
+}
 /* Mobile discovery fix: prevent dark text and cramped filter columns */
 #property-search .discovery-category{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:15px!important;min-height:82px!important;padding:13px 15px!important;text-align:left!important;color:#f4efe4!important}
 #property-search .discovery-category>span:nth-child(2){display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
