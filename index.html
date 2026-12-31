@@ -721,6 +721,21 @@ a,button,select,input{touch-action:manipulation}
 @media(max-width:1050px){.smart-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.smart-toolbar .smart-query{grid-column:1/-1}.smart-toolbar button{width:100%}}
 @media(max-width:700px){.listings{padding:54px 0}.listing-head{display:block}.listing-head p{margin-top:14px}.smart-toolbar{grid-template-columns:1fr 1fr;padding:13px;gap:10px}.smart-toolbar .smart-query{grid-column:1/-1}.smart-toolbar label span{font-size:8px}.smart-toolbar input,.smart-toolbar select{height:44px;font-size:11px}.smart-toolbar button{grid-column:1/-1}.trust-strip{padding:18px 0}.trust-grid{row-gap:20px}.trust-grid>div{align-items:flex-start;gap:10px}.trust-grid span{font-size:25px}.trust-grid b{font-size:11px}.trust-grid small{font-size:9px}.value-band,.section,.owner{padding:54px 0}.why-list div{padding:13px}.step{min-height:0}.owner-form{padding:19px}.foot-row{align-items:flex-start}.foot-links{gap:14px;line-height:1.8}}
 @media(max-width:390px){.smart-toolbar{grid-template-columns:1fr}.smart-toolbar .smart-query,.smart-toolbar button{grid-column:1}.discovery-heading h2{font-size:30px}}
+
+/* Mobile discovery fix: prevent dark text and cramped filter columns */
+#property-search .discovery-category{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:15px!important;min-height:82px!important;padding:13px 15px!important;text-align:left!important;color:#f4efe4!important}
+#property-search .discovery-category>span:nth-child(2){display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
+#property-search .discovery-category b{display:block!important;color:#f7f0df!important;font-size:14px!important;line-height:1.25!important;font-weight:800!important}
+#property-search .discovery-category small{display:block!important;color:#c5bdac!important;font-size:11px!important;line-height:1.35!important;white-space:normal!important}
+#property-search .discovery-category>i{flex:none!important;color:#e2bd70!important}
+#property-search .discovery-category-icon{flex:0 0 45px!important}
+@media(max-width:700px){
+ #property-search .discovery-category{min-height:76px!important}
+ #property-search .discovery-filters{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:15px!important;padding:15px!important}
+ #property-search .discovery-field,#property-search .discovery-field select,#property-search .discovery-submit{width:100%!important;min-width:0!important}
+ #property-search .discovery-field>span{display:block!important;white-space:normal!important}
+ #property-search .discovery-submit{justify-content:space-between!important;min-height:52px!important}
+}
 </style></head><body>
 <header class="gold-header"><div class="wrap gold-nav"><a class="gold-logo" href="#top"><span class="logo-mark">⌂</span><b>ACRE <i>&</i> FEET</b><small>R A I P U R</small></a><nav class="nav" id="nav"><a href="#top">Home</a><a href="/resale.html">Resale Property</a><a href="/commercial.html">Large Land Deals</a><a href="#owner">Sell Property Free</a><a href="#about">About Us</a><a href="#owner">Contact</a><a href="/admin.html" class="admin-nav-link">Admin Login ↗</a></nav><a class="gold-phone" href="tel:+918319341274">☎ &nbsp;+91 83193 41274</a><button class="menu" id="menu" aria-label="Toggle menu">☰</button></div></header>
 <main id="top">
